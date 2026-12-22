@@ -4,6 +4,8 @@ import { useCoverNext } from "@/components/kit/sectionNeighbour";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import NudgeFrame from "@/components/kit/NudgeFrame";
 import Media from "@/components/kit/Media";
+import TypewriterText from "@/components/showcase/TypewriterText";
+import HeatPixelField from "@/components/showcase/HeatPixelField";
 
 type Cta = { text: string; href?: string };
 type Avatar = { imageSrc: string; imageAlt?: string };
@@ -11,6 +13,7 @@ type Avatar = { imageSrc: string; imageAlt?: string };
 type HeroCanvasNameProps = {
   note?: string;
   title?: string;
+  headlineWords?: string[];
   notes?: string[];
   status?: string;
   description?: string;
@@ -57,6 +60,7 @@ const Pointer = ({ tone, flip }: { tone: string; flip: boolean }) => (
 const HeroCanvasName = ({
   note = "we are",
   title = "Bramble",
+  headlineWords,
   notes = ["Now designing for Northwind Health", "Recently shipped with Lumen AI"],
   status = "Booking projects for spring",
   description = "We design apps, websites and design systems for growing companies.",
@@ -77,6 +81,8 @@ const HeroCanvasName = ({
   const chars = Array.from(description);
   const typeStart = introDelay + 0.9;
   const [typed, setTyped] = useState(live ? 0 : chars.length);
+
+  const typewriterWords = headlineWords && headlineWords.length > 0 ? headlineWords : [title, ...tags.map((t) => t.toUpperCase())];
 
   useEffect(() => {
     const tick = () => setTime(formatTime(timeZone));
@@ -121,24 +127,27 @@ const HeroCanvasName = ({
         }
       : { style: { rotate: tilt } };
 
-  const size = `min(var(--text-display), ${(118 / Math.max(Array.from(title).length, 6)).toFixed(2)}vw)`;
+  const maxWordLength = Math.max(...typewriterWords.map((w) => Array.from(w).length), 6);
+  const size = `min(var(--text-display), ${(118 / maxWordLength).toFixed(2)}vw)`;
   const words = description.split(" ");
   const wordStarts = words.map((_, index) => words.slice(0, index).reduce((sum, word) => sum + Array.from(word).length + 1, 0));
 
   return (
     <section ref={ref} aria-label={ariaLabel || "Hero section"} data-scene className={`${live ? "relative -mb-[100svh] h-[200svh]" : "relative h-svh"} ${className}`}>
       <div className="sticky top-0 h-svh overflow-hidden">
-        <motion.div style={{ scale: stageScale }} className="relative h-full w-full will-change-transform">
+        <HeatPixelField className="absolute inset-0 z-0 h-full w-full pointer-events-auto" ariaLabel="Interactive heat pixel field background" />
+
+        <motion.div style={{ scale: stageScale }} className="relative z-10 h-full w-full will-change-transform pointer-events-none">
           <motion.p
             aria-hidden="true"
             {...rise(introDelay)}
-            className="absolute inset-x-0 top-[calc(5.5rem+clamp(1rem,3svh,1.5rem))] text-center font-[family-name:var(--font-label)] text-[length:var(--text-small)] uppercase leading-none tabular-nums"
+            className="absolute inset-x-0 top-[calc(5.5rem+clamp(1rem,3svh,1.5rem))] text-center font-[family-name:var(--font-label)] text-[length:var(--text-small)] uppercase leading-none tabular-nums pointer-events-auto"
           >
             {time || " "}
           </motion.p>
 
           {avatars.slice(0, 2).map((avatar, i) => (
-            <motion.div key={`${avatar.imageSrc}-${i}`} {...pop(introDelay + 0.5 + i * 0.08, 0)} className={`absolute z-[2] ${AVATAR_SLOTS[i].place}`}>
+            <motion.div key={`${avatar.imageSrc}-${i}`} {...pop(introDelay + 0.5 + i * 0.08, 0)} className={`absolute z-[2] pointer-events-auto ${AVATAR_SLOTS[i].place}`}>
               <motion.div
                 animate={live ? { transform: AVATAR_SLOTS[i].drift } : undefined}
                 transition={{ duration: AVATAR_SLOTS[i].duration, repeat: Infinity, ease: "easeInOut" }}
@@ -150,7 +159,7 @@ const HeroCanvasName = ({
           ))}
 
           {tags.slice(0, 2).map((tag, i) => (
-            <motion.div key={`${tag}-${i}`} {...pop(introDelay + 0.55 + i * 0.06, TAG_SLOTS[i].tilt)} className={`absolute z-[2] hidden lg:block ${TAG_SLOTS[i].place}`}>
+            <motion.div key={`${tag}-${i}`} {...pop(introDelay + 0.55 + i * 0.06, TAG_SLOTS[i].tilt)} className={`absolute z-[2] hidden lg:block pointer-events-auto ${TAG_SLOTS[i].place}`}>
               <div className={`flex items-start ${TAG_SLOTS[i].arrow === "left" ? "flex-row-reverse" : ""}`}>
                 <p className={`whitespace-nowrap rounded-full border-2 border-foreground px-[1.4rem] py-[0.65rem] font-[family-name:var(--font-label)] text-[length:var(--text-small)] font-medium uppercase leading-none ${TAG_SLOTS[i].tone}`}>
                   {tag}
@@ -164,7 +173,7 @@ const HeroCanvasName = ({
 
           <div className="relative z-[3] mx-auto flex h-full w-[var(--container)] flex-col items-center justify-center pt-[5.5rem] text-center">
             {note && (
-              <motion.div {...rise(introDelay + 0.1)} className="mb-[clamp(0.75rem,1.5vw,1rem)] flex flex-col items-center">
+              <motion.div {...rise(introDelay + 0.1)} className="mb-[clamp(0.75rem,1.5vw,1rem)] flex flex-col items-center pointer-events-auto">
                 <motion.p
                   initial={live ? { clipPath: "inset(0 100% 0 0)" } : false}
                   animate={{ clipPath: "inset(0 0% 0 0)" }}
@@ -180,7 +189,7 @@ const HeroCanvasName = ({
               </motion.div>
             )}
 
-            <div className="relative max-w-full">
+            <div className="relative max-w-full pointer-events-auto">
               {notes.slice(0, 2).map((item, i) => (
                 <motion.p
                   key={`${item}-${i}`}
@@ -192,28 +201,33 @@ const HeroCanvasName = ({
               ))}
               <NudgeFrame tone="secondary" delay={live ? introDelay : 0} className="px-[clamp(0.6rem,2.4vw,2.25rem)] py-[clamp(0.4rem,1.2vw,1.25rem)]">
                 <div className="overflow-hidden pb-[0.15em] -mb-[0.15em]">
-                  <motion.h1
+                  <motion.div
                     initial={live ? { y: "105%" } : false}
                     animate={{ y: "0%" }}
                     transition={{ duration: base, ease, delay: introDelay + 0.3 }}
-                    style={{ fontSize: size }}
-                    className="whitespace-nowrap font-[family-name:var(--font-heading)] uppercase leading-[1]"
                   >
-                    {title}
-                  </motion.h1>
+                    <TypewriterText
+                      as="h1"
+                      words={typewriterWords}
+                      speed={14}
+                      pause={1800}
+                      style={{ fontSize: size }}
+                      className="whitespace-nowrap font-[family-name:var(--font-heading)] uppercase leading-[1]"
+                    />
+                  </motion.div>
                 </div>
               </NudgeFrame>
             </div>
 
             {status && (
-              <motion.div {...rise(introDelay + 0.6)} className="mt-[clamp(1rem,2vw,1.5rem)] flex items-center gap-[0.6rem]">
+              <motion.div {...rise(introDelay + 0.6)} className="mt-[clamp(1rem,2vw,1.5rem)] flex items-center gap-[0.6rem] pointer-events-auto">
                 <div aria-hidden="true" className="size-[0.85rem] shrink-0 rounded-full bg-secondary" />
                 <p className="font-[family-name:var(--font-label)] text-[length:var(--text-small)] uppercase leading-[1.2]">{status}</p>
               </motion.div>
             )}
 
             {description && (
-              <div className="mt-[clamp(1.5rem,4svh,3rem)] max-w-[34rem] text-balance text-[length:var(--text-h3)] leading-[1.15] tracking-[-0.02em]">
+              <div className="mt-[clamp(1.5rem,4svh,3rem)] max-w-[34rem] text-balance text-[length:var(--text-h3)] leading-[1.15] tracking-[-0.02em] pointer-events-auto">
                 <p className="sr-only">{description}</p>
                 {words.map((word, i) => {
                   const start = wordStarts[i];
@@ -233,7 +247,7 @@ const HeroCanvasName = ({
             )}
 
             {primaryButton && (
-              <motion.div {...rise(introDelay + 0.75)} className="mt-[clamp(1.5rem,4svh,2.75rem)]">
+              <motion.div {...rise(introDelay + 0.75)} className="mt-[clamp(1.5rem,4svh,2.75rem)] pointer-events-auto">
                 <a href={primaryButton.href ?? "#"} className="btn-primary min-h-[3.25rem] gap-[0.75rem] py-[0.4rem] pl-[0.4rem] pr-[1.1rem]">
                   <div aria-hidden="true" className="flex size-[2.4rem] shrink-0 items-center justify-center bg-accent p-[0.2rem]">
                     <div className="flex size-full items-center justify-center rounded-full bg-secondary text-secondary-foreground">
