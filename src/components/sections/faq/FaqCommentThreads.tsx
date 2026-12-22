@@ -4,6 +4,7 @@ import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import NudgeHeader from "@/components/kit/NudgeHeader";
 import Media from "@/components/kit/Media";
+import { useLanguage } from "@/context/language";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -67,37 +68,127 @@ const Reaction = ({ index }: { index: number }) => {
   );
 };
 
+const DEFAULT_ITEMS_EN: Question[] = [
+  {
+    title: "What is your payment policy & deposit process?",
+    description:
+      "Website projects require a 50% deposit to initiate work, with the final 50% balance due prior to launch. Every client receives a detailed written proposal outlining exact scope, deliverables, timeline, and costs before work begins.",
+    reactions: 12,
+  },
+  {
+    title: "Are web hosting, domain, and third-party tools included?",
+    description:
+      "Our package prices cover website design and engineering. Web hosting, domain registration, advertising budgets, paid software, and third-party services are separate costs that we help set up transparently.",
+    reactions: 9,
+  },
+  {
+    title: "How do Web Design packages differ from Digital Growth plans?",
+    description:
+      "Web Design packages (Starter $1,499 CAD, Business $2,499 CAD, Premium $3,999+ CAD) are one-time investments for site creation. Digital Growth plans (Growth Starter $499 CAD/mo, Growth Pro $899 CAD/mo) are optional recurring monthly services for ongoing SEO & CRO.",
+    reactions: 14,
+  },
+  {
+    title: "Which Web Design package is best for my business?",
+    description:
+      "Starter is ideal for small businesses needing up to 5 custom pages. Business ($2,499 CAD, recommended) fits companies wanting up to 10 pages, lead generation tuning, and analytics. Premium ($3,999+ CAD) is for complex sites, e-commerce, or custom integrations.",
+    reactions: 11,
+  },
+  {
+    title: "Can I get a custom quote for bilingual (EN/FR) or specialized features?",
+    description:
+      "Yes! Bilingual English/French architecture, custom web portals, and specialized e-commerce features can be quoted separately based on your specific requirements.",
+    reactions: 8,
+  },
+  {
+    title: "Do you guarantee search engine rankings or sales results?",
+    description:
+      "JOAURA delivers top-tier technical development, strategic SEO foundations, and conversion optimization; however, search engine algorithms and external market variables mean no guaranteed rankings or sales figures are promised.",
+    reactions: 7,
+  },
+];
+
+const DEFAULT_ITEMS_FR: Question[] = [
+  {
+    title: "Quelle est votre politique de paiement et le processus d'acompte ?",
+    description:
+      "Les projets de création web nécessitent un acompte de 50 % au démarrage, le solde de 50 % étant payable avant le lancement officiel. Chaque client reçoit une proposition écrite détaillée (portée, livrables, échéancier et coûts) avant le début des travaux.",
+    reactions: 12,
+  },
+  {
+    title: "L'hébergement web, le nom de domaine et les outils tiers sont-ils inclus ?",
+    description:
+      "Nos prix de forfaits couvrent le design et le développement web. L'hébergement, la réservation du nom de domaine, les budgets publicitaires et les logiciels payants représentent des coûts séparés que nous vous aidons à configurer en toute transparence.",
+    reactions: 9,
+  },
+  {
+    title: "Quelle différence entre forfaits Web Design et plans de Croissance ?",
+    description:
+      "Les forfaits Web Design (Starter $1,499 CAD, Business $2,499 CAD, Premium $3,999+ CAD) sont des investissements uniques. Les plans de Croissance Digitale (Growth Starter $499 CAD/mois, Growth Pro $899 CAD/mois) sont des services mensuels optionnels pour le SEO continu.",
+    reactions: 14,
+  },
+  {
+    title: "Quel forfait Web Design convient le mieux à mon entreprise ?",
+    description:
+      "Starter est idéal pour les entreprises ayant besoin d'au maximum 5 pages. Business ($2,499 CAD, recommandé) convient jusqu'à 10 pages avec optimisation de conversion et analytique. Premium ($3,999+ CAD) s'adresse aux projets complexes ou e-commerce.",
+    reactions: 11,
+  },
+  {
+    title: "Puis-je obtenir un devis sur mesure pour un site bilingue (FR/EN) ?",
+    description:
+      "Absolument ! Le développement bilingue français/anglais, les portails web spécifiques et les fonctions e-commerce sur mesure font l'objet d'un devis personnalisé adapté à vos objectifs.",
+    reactions: 8,
+  },
+  {
+    title: "Garantissez-vous des classements Google ou un volume de ventes ?",
+    description:
+      "JOAURA fournit un développement technique haut de gamme, des bases SEO stratégiques et une optimisation de conversion. En raison des algorithmes externes, aucun classement ou volume de ventes n'est garanti.",
+    reactions: 7,
+  },
+];
+
 const FaqCommentThreads = ({
   note,
-  title = "FAQ",
+  title,
   description,
-  headerLabel = "Question",
-  askerLabel = "Visitor",
-  avatarSrc = "https://images.pexels.com/photos/36510739/pexels-photo-36510739.jpeg?auto=compress&cs=tinysrgb&w=200",
-  avatarAlt = "Studio lead",
-  items = [
-    { title: "Do you design websites, or only digital products?", description: "Both. Next to app and dashboard work we design and build marketing sites, with a story first and visuals second." },
-    { title: "What does a project with JOAURA look like?", description: "A short discovery week, then design in two week sprints with a live prototype you can click at every review." },
-    { title: "Do you build design systems, or just screens?", description: "Systems, whenever the product will outlive the launch. A shared library and tokens are what let your team keep shipping." },
-    { title: "How soon can we start?", description: "We usually book four to six weeks ahead. Small brand projects can sometimes slot in sooner." },
-  ],
+  headerLabel,
+  askerLabel,
+  avatarSrc = "https://img.b2bpic.net/free-photo/smiling-happily-with-hand-hip-confident-positive-proud-friendly-attitude_1194-633391.jpg",
+  avatarAlt = "friendly advisor smiling",
+  items,
   ariaLabel,
   className,
 }: FaqCommentThreadsProps) => {
+  const { lang } = useLanguage();
   const reduce = useReducedMotion();
   const { ease, base } = useKitMotion();
-  const columns = [0, 1].map((side) => items.map((item, index) => ({ item, index })).filter(({ index }) => index % 2 === side));
+
+  const defaultNote = note ?? (lang === "fr" ? "TRANSPARENCE ET RÉPONSES" : "TRANSPARENCY & ANSWERS");
+  const defaultTitle = title ?? (lang === "fr" ? "Foire Aux Questions" : "Frequently Asked Questions");
+  const defaultDesc =
+    description ??
+    (lang === "fr"
+      ? "Tout ce que vous devez savoir sur nos prix en CAD, modalités de paiement, forfaits web et plans de croissance."
+      : "Everything you need to know about our CAD pricing, payment policy, web packages, and digital growth services.");
+
+  const defaultHeaderLabel = headerLabel ?? (lang === "fr" ? "Question Client" : "Client Inquiry");
+  const defaultAskerLabel = askerLabel ?? (lang === "fr" ? "Question Fréquente" : "Frequently Asked");
+
+  const activeItems = items ?? (lang === "fr" ? DEFAULT_ITEMS_FR : DEFAULT_ITEMS_EN);
+
+  const columns = [0, 1].map((side) =>
+    activeItems.map((item, index) => ({ item, index })).filter(({ index }) => index % 2 === side)
+  );
 
   return (
-    <section aria-label={ariaLabel ?? title ?? "FAQ"} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
-      <div className="mx-auto w-[var(--container)]">
-        <NudgeHeader note={note} title={title} description={description} />
-        <div className="mt-[clamp(2.5rem,5vw,4.5rem)] flex flex-col gap-[clamp(1.5rem,3vw,2.5rem)] lg:flex-row lg:items-start lg:gap-[clamp(2rem,6vw,9.5rem)]">
+    <section aria-label={ariaLabel ?? defaultTitle} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
+      <div className="mx-auto w-[var(--container)] px-4 sm:px-6 lg:px-8">
+        <NudgeHeader note={defaultNote} title={defaultTitle} description={defaultDesc} />
+        <div className="mt-[clamp(2.5rem,5vw,4.5rem)] flex flex-col gap-[clamp(1.5rem,3vw,2.5rem)] lg:flex-row lg:items-start lg:gap-[clamp(2rem,4vw,6rem)]">
           {columns.map((column, side) => (
-            <div key={side} className={`contents lg:flex lg:min-w-0 lg:flex-1 lg:flex-col lg:gap-[clamp(2rem,6vw,7rem)] ${side === 1 ? "lg:mt-[6rem]" : ""}`}>
+            <div key={side} className={`contents lg:flex lg:min-w-0 lg:flex-1 lg:flex-col lg:gap-[clamp(1.5rem,3vw,2.5rem)] ${side === 1 ? "lg:mt-[2rem]" : ""}`}>
               {column.map(({ item, index }) => {
                 const tone = index % AVATARS.length;
-                const rest = side === 0 ? -8 : 8;
+                const rest = side === 0 ? -4 : 4;
                 return (
                   <motion.div
                     key={`${item.title}-${index}`}
@@ -106,34 +197,34 @@ const FaqCommentThreads = ({
                     whileInView="shown"
                     viewport={{ once: true, margin: "0px 0px -10% 0px" }}
                     variants={{
-                      hidden: { scale: 0.6, rotate: rest, opacity: 0 },
-                      shown: { scale: 1, rotate: 0, opacity: 1, transition: reduce ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 18 } },
+                      hidden: { scale: 0.95, rotate: rest, opacity: 0 },
+                      shown: { scale: 1, rotate: 0, opacity: 1, transition: reduce ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 20 } },
                     }}
-                    className="flex flex-col gap-[1rem] rounded-[var(--radius-card)] bg-background p-[1rem] shadow-lg ring-1 ring-border"
+                    className="flex flex-col gap-[1rem] rounded-[var(--radius-card)] bg-card p-6 shadow-md ring-1 ring-border"
                   >
-                    <p className="border-b border-border pb-[0.875rem] pt-[0.25rem] text-[length:var(--text-small)] leading-none text-muted-foreground">{headerLabel}</p>
-                    <div className="flex gap-[1rem]">
-                      <div aria-hidden="true" className={`flex size-[3rem] shrink-0 items-center justify-center rounded-full text-foreground ${AVATARS[tone]}`}>
-                        <svg viewBox="0 0 16 16" className="size-[1.125rem] fill-current">
+                    <p className="border-b border-border/80 pb-2.5 font-mono text-xs uppercase tracking-wider text-muted-foreground">{defaultHeaderLabel}</p>
+                    <div className="flex gap-4 items-start">
+                      <div aria-hidden="true" className={`flex size-10 shrink-0 items-center justify-center rounded-full text-foreground ${AVATARS[tone]}`}>
+                        <svg viewBox="0 0 16 16" className="size-5 fill-current">
                           <circle cx="8" cy="5" r="3" />
                           <path d="M2.5 15c0-3.3 2.4-5.5 5.5-5.5s5.5 2.2 5.5 5.5z" />
                         </svg>
                       </div>
-                      <div className="flex min-w-0 flex-col items-start gap-[0.5rem]">
-                        <p className="font-[family-name:var(--font-label)] text-[length:var(--text-label)] leading-none text-muted-foreground">{askerLabel}</p>
-                        <h3 className="text-balance font-[family-name:var(--font-body)] text-[length:max(var(--text-body-lg),calc(var(--text-h3)*0.6))] font-medium leading-[1.3] tracking-[-0.02em]">{item.title}</h3>
-                        <div className={`mt-[0.25rem] flex items-center gap-[0.375rem] border-[1.5px] px-[0.375rem] py-[0.25rem] ${CHIPS[tone]}`}>
+                      <div className="flex min-w-0 flex-col items-start gap-1">
+                        <p className="font-mono text-xs text-muted-foreground">{defaultAskerLabel}</p>
+                        <h3 className="text-balance font-[family-name:var(--font-heading)] text-base font-bold leading-snug">{item.title}</h3>
+                        <div className={`mt-1 flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 ${CHIPS[tone]}`}>
                           <Reaction index={tone} />
-                          <p className="font-[family-name:var(--font-label)] text-[length:var(--text-small)] leading-none text-foreground">{item.reactions ?? 1}</p>
+                          <p className="font-mono text-xs text-foreground">{item.reactions ?? 1}</p>
                         </div>
                       </div>
                     </div>
-                    <div className="mt-[0.5rem] flex gap-[1rem]">
-                      <Media src={avatarSrc} alt={avatarAlt} loading="lazy" decoding="async" className="size-[3rem] shrink-0 rounded-full object-cover" />
+                    <div className="mt-2 flex gap-4 items-start">
+                      <Media src={avatarSrc} alt={avatarAlt} loading="lazy" decoding="async" className="size-10 shrink-0 rounded-full object-cover ring-1 ring-border" />
                       <motion.p
-                        variants={{ hidden: { opacity: 0, clipPath: "inset(0 100% 0 0)" }, shown: { opacity: 1, clipPath: "inset(0 0% 0 0)" } }}
-                        transition={reduce ? { duration: 0 } : { duration: base, ease, delay: 0.3 }}
-                        className="kit-card min-w-0 flex-1 p-[1rem] text-[length:var(--text-body)] leading-[1.5]"
+                        variants={{ hidden: { opacity: 0 }, shown: { opacity: 1 } }}
+                        transition={reduce ? { duration: 0 } : { duration: base, ease, delay: 0.2 }}
+                        className="rounded-lg bg-secondary/60 border border-border/80 min-w-0 flex-1 p-4 text-xs sm:text-sm leading-relaxed text-muted-foreground"
                       >
                         {item.description}
                       </motion.p>

@@ -1,288 +1,543 @@
-import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import {
+  CheckCircle2,
+  Sparkles,
+  ShieldCheck,
+  FileText,
+  CreditCard,
+  ArrowRight,
+  Info,
+} from "lucide-react";
 import NudgeHeader from "@/components/kit/NudgeHeader";
-import DepthTiltCard from "@/components/library/effects/DepthTiltCard";
 import { useLanguage } from "@/context/language";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Plan = {
-  label?: string;
+type ServiceCategory = "web-design" | "digital-growth";
+
+type PricingPlan = {
+  id: string;
+  badge?: string;
   title: string;
   price: string;
-  period?: string;
-  description?: string;
-  features?: string[];
-  button?: { text: string; href?: string };
+  period: string;
+  description: string;
+  recommended?: boolean;
+  features: string[];
+  buttonText: string;
+  buttonHref: string;
 };
 
-type PricingFolderTabsProps = {
+export type PricingFolderTabsProps = {
   ariaLabel?: string;
   className?: string;
 };
 
-const BULLETS = ["bg-secondary", "bg-[var(--tint-1)]", "bg-[var(--tint-3)]", "bg-accent"];
+const WEB_DESIGN_PLANS_EN: PricingPlan[] = [
+  {
+    id: "starter",
+    title: "STARTER",
+    price: "$1,499 CAD",
+    period: "one-time investment",
+    description: "For businesses that need a professional online presence.",
+    features: [
+      "Up to 5 custom-designed pages",
+      "Responsive mobile and desktop design",
+      "Contact form and clear calls to action",
+      "Basic on-page SEO setup",
+      "Performance optimization",
+      "Website launch",
+    ],
+    buttonText: "Get Started",
+    buttonHref: "#contact",
+  },
+  {
+    id: "business",
+    badge: "RECOMMENDED",
+    recommended: true,
+    title: "BUSINESS",
+    price: "$2,499 CAD",
+    period: "one-time investment",
+    description: "For businesses looking for a stronger website that generates inquiries.",
+    features: [
+      "Up to 10 custom-designed pages",
+      "Everything in Starter",
+      "More advanced design and interactions",
+      "Lead generation optimization",
+      "Enhanced SEO foundations",
+      "Analytics integration",
+      "Additional customization",
+    ],
+    buttonText: "Choose This Plan",
+    buttonHref: "#contact",
+  },
+  {
+    id: "premium",
+    badge: "CUSTOM SCOPE",
+    title: "PREMIUM",
+    price: "Starting at $3,999 CAD",
+    period: "tailored investment",
+    description: "For businesses requiring a more advanced website.",
+    features: [
+      "Custom website design and development",
+      "E-commerce or advanced functionality when required",
+      "Advanced page layouts and interactions",
+      "Enhanced performance and SEO",
+      "Custom integrations where applicable",
+      "Tailored project strategy",
+    ],
+    buttonText: "Request a Custom Quote",
+    buttonHref: "#contact",
+  },
+];
 
-const PLANS_EN: Plan[] = [
+const WEB_DESIGN_PLANS_FR: PricingPlan[] = [
   {
-    label: "Package 01",
-    title: "Essentials Website",
-    price: "Custom CAD Quote",
-    period: "one-time investment",
-    description: "Ideal for small businesses and local service providers needing a modern, high-converting digital presence.",
+    id: "starter",
+    title: "STARTER",
+    price: "$1,499 CAD",
+    period: "investissement unique",
+    description: "Pour les entreprises nécessitant une présence en ligne professionnelle.",
     features: [
-      "Custom 1-3 Page Website",
-      "Mobile-First Responsive Layout",
-      "Local SEO Foundation",
-      "Contact Inquiry Lead Form",
-      "Ultra-Fast Load Performance",
-      "1-on-1 Founder Direct Support",
+      "Jusqu'à 5 pages sur mesure",
+      "Design adaptatif mobile et ordinateur",
+      "Formulaire de contact et appels à l'action",
+      "Configuration SEO de base sur les pages",
+      "Optimisation de la performance",
+      "Lancement du site web",
     ],
-    button: { text: "Start Essentials", href: "#contact" },
+    buttonText: "Démarrer Starter",
+    buttonHref: "#contact",
   },
   {
-    label: "Package 02 • Recommended",
-    title: "Professional Growth",
-    price: "Growth CAD Quote",
-    period: "one-time investment",
-    description: "Complete digital growth engine for established businesses wanting to dominate their local Quebec market.",
+    id: "business",
+    badge: "RECOMMANDÉ",
+    recommended: true,
+    title: "BUSINESS",
+    price: "$2,499 CAD",
+    period: "investissement unique",
+    description: "Pour les entreprises cherchant un site performant qui génère des prospects.",
     features: [
-      "Up to 8 Custom Web Pages",
-      "Advanced Local SEO & Keywords",
-      "Conversion Rate Optimization",
-      "Content Architecture & Copy Polish",
-      "Google Business & Analytics Setup",
-      "Post-Launch Technical Training",
+      "Jusqu'à 10 pages sur mesure",
+      "Tout ce qui est inclus dans Starter",
+      "Design et interactions plus avancés",
+      "Optimisation de la génération de prospects",
+      "Bases SEO renforcées",
+      "Intégration d'outils analytiques",
+      "Personnalisations additionnelles",
     ],
-    button: { text: "Start Growth Plan", href: "#contact" },
+    buttonText: "Choisir ce forfait",
+    buttonHref: "#contact",
   },
   {
-    label: "Package 03",
-    title: "Custom E-Commerce",
+    id: "premium",
+    badge: "SUR MESURE",
+    title: "PREMIUM",
+    price: "À partir de $3,999 CAD",
+    period: "projet personnalisé",
+    description: "Pour les entreprises nécessitant un site web plus avancé.",
+    features: [
+      "Design et développement web sur mesure",
+      "E-commerce ou fonctionnalités avancées si requis",
+      "Mises en page et interactions avancées",
+      "Performance et SEO renforcés",
+      "Intégrations sur mesure selon les besoins",
+      "Stratégie de projet personnalisée",
+    ],
+    buttonText: "Demander un devis",
+    buttonHref: "#contact",
+  },
+];
+
+const DIGITAL_GROWTH_PLANS_EN: PricingPlan[] = [
+  {
+    id: "growth-starter",
+    title: "GROWTH STARTER",
+    price: "$499 CAD",
+    period: "/ month",
+    description: "Essential recurring digital growth & local search foundation.",
+    features: [
+      "SEO monitoring and improvements",
+      "Local SEO foundations",
+      "Google Business Profile optimization",
+      "Website performance monitoring",
+      "Monthly progress report",
+    ],
+    buttonText: "Choose This Plan",
+    buttonHref: "#contact",
+  },
+  {
+    id: "growth-pro",
+    badge: "RECOMMENDED",
+    recommended: true,
+    title: "GROWTH PRO",
+    price: "$899 CAD",
+    period: "/ month",
+    description: "Comprehensive monthly growth, content tuning & conversion engine.",
+    features: [
+      "Everything in Growth Starter",
+      "Ongoing SEO improvements",
+      "Content and website optimization",
+      "Conversion rate optimization",
+      "Competitor and keyword monitoring",
+      "Monthly performance reporting",
+      "Strategic growth recommendations",
+    ],
+    buttonText: "Choose Growth Pro",
+    buttonHref: "#contact",
+  },
+  {
+    id: "custom-growth",
+    badge: "ENTERPRISE",
+    title: "CUSTOM GROWTH",
     price: "Custom CAD",
-    period: "tailored quote",
-    description: "Tailored online store or custom digital platform built for scale, seamless checkout, and recurring revenue.",
+    period: "/ month",
+    description: "Tailored recurring growth strategies for complex market expansion.",
     features: [
-      "Custom Online Storefront",
-      "Payment & Inventory Integration",
-      "Mobile Checkout Tuning",
-      "Bilingual EN/FR Store Architecture",
-      "Custom Features & Integrations",
-      "Priority Ongoing Support",
+      "Custom multi-channel growth roadmap",
+      "Advanced keyword & market expansion",
+      "Tailored conversion rate optimization",
+      "Dedicated monthly strategy calls",
+      "Priority technical support & audits",
     ],
-    button: { text: "Request Custom Quote", href: "#contact" },
+    buttonText: "Request a Custom Quote",
+    buttonHref: "#contact",
   },
 ];
 
-const PLANS_FR: Plan[] = [
+const DIGITAL_GROWTH_PLANS_FR: PricingPlan[] = [
   {
-    label: "Forfait 01",
-    title: "Site Essentiel",
-    price: "Devis CAD Sur Mesure",
-    period: "frais uniques",
-    description: "Parfait pour les petites entreprises et professionnels locaux souhaitant une présence web moderne et efficace.",
+    id: "growth-starter",
+    title: "GROWTH STARTER",
+    price: "$499 CAD",
+    period: "/ mois",
+    description: "Base mensuelle essentielle de croissance et référencement local.",
     features: [
-      "Site web sur mesure 1 à 3 pages",
-      "Conception Responsive Mobile-First",
-      "Base de Référencement Local (SEO)",
-      "Formulaire de Capture de Contacts",
-      "Vitesse de chargement ultra-rapide",
-      "Support direct avec le fondateur",
+      "Suivi et améliorations SEO",
+      "Bases du SEO local",
+      "Optimisation de la fiche Google Business",
+      "Surveillance des performances du site",
+      "Rapport de progrès mensuel",
     ],
-    button: { text: "Démarrer l'Essentiel", href: "#contact" },
+    buttonText: "Choisir ce plan",
+    buttonHref: "#contact",
   },
   {
-    label: "Forfait 02 • Recommandé",
-    title: "Croissance Professionnelle",
-    price: "Forfait Croissance CAD",
-    period: "frais uniques",
-    description: "Moteur de croissance complet pour entreprises établies cherchant à capturer plus de clients au Québec.",
+    id: "growth-pro",
+    badge: "RECOMMANDÉ",
+    recommended: true,
+    title: "GROWTH PRO",
+    price: "$899 CAD",
+    period: "/ mois",
+    description: "Moteur complet de croissance, optimisation de contenu et conversion.",
     features: [
-      "Jusqu'à 8 pages web sur mesure",
-      "SEO Local Avancé & Mots-clés",
-      "Optimisation des taux de conversion",
-      "Rédaction & Architecture de contenu",
-      "Configuration Google Business & Analytics",
-      "Formation et accompagnement post-lancement",
+      "Tout ce qui est inclus dans Growth Starter",
+      "Améliorations SEO continues",
+      "Optimisation du contenu et du site",
+      "Optimisation du taux de conversion (CRO)",
+      "Suivi de la concurrence et des mots-clés",
+      "Rapports de performance mensuels",
+      "Recommandations stratégiques de croissance",
     ],
-    button: { text: "Choisir la Croissance", href: "#contact" },
+    buttonText: "Choisir Growth Pro",
+    buttonHref: "#contact",
   },
   {
-    label: "Forfait 03",
-    title: "E-Commerce Sur Mesure",
-    price: "Sur Devis CAD",
-    period: "sur devis",
-    description: "Boutique en ligne personnalisée ou application web conçue pour l'évolutivité et le paiement sécurisé.",
+    id: "custom-growth",
+    badge: "SUR MESURE",
+    title: "CROISSANCE SUR MESURE",
+    price: "Devis CAD",
+    period: "/ mois",
+    description: "Stratégies mensuelles personnalisées pour expansion avancée.",
     features: [
-      "Boutique en ligne sur mesure",
-      "Intégration paiements & inventaire",
-      "Optimisation du parcours d'achat mobile",
-      "Architecture bilingue FR/EN",
-      "Fonctionnalités & Intégrations clés",
-      "Support prioritaire continu",
+      "Feuille de route de croissance sur mesure",
+      "Mots-clés avancés et expansion marché",
+      "Optimisation personnalisée des conversions",
+      "Appels de suivi stratégiques mensuels",
+      "Support technique et audits prioritaires",
     ],
-    button: { text: "Demander un Devis", href: "#contact" },
+    buttonText: "Demander un devis",
+    buttonHref: "#contact",
   },
 ];
 
-const PlanCard = ({ plan, index }: { plan: Plan; index: number }) => {
-  const reduce = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const [touch, setTouch] = useState(false);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const rotateX = useTransform(scrollYProgress, [0, 1], [7, -7]);
-  const rotateY = useTransform(scrollYProgress, [0, 1], [index % 2 === 0 ? -4 : 4, index % 2 === 0 ? 4 : -4]);
-
-  useEffect(() => {
-    setTouch(!window.matchMedia("(hover: hover) and (pointer: fine)").matches);
-  }, []);
-
-  const scrollTilt = touch && !reduce;
-
-  return (
-    <motion.div
-      ref={ref}
-      initial="hidden"
-      whileInView="shown"
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      style={scrollTilt ? { rotateX, rotateY, transformPerspective: 900 } : undefined}
-      className="h-full"
-    >
-      <DepthTiltCard maxTilt={8} className="h-full">
-        <div className="flex h-full flex-col">
-          <motion.div
-            variants={{ hidden: { scale: 0.6, rotate: -8, opacity: 0 }, shown: { scale: 1, rotate: 0, opacity: 1 } }}
-            transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 17, delay: index * 0.06 }}
-            className="ml-[clamp(1rem,2vw,1.75rem)] w-fit origin-bottom"
-          >
-            <div className="flex h-[2.5rem] items-center gap-[0.5rem] bg-foreground px-[1.75rem] text-background [clip-path:polygon(0_100%,1.25rem_0,calc(100%-1.25rem)_0,100%_100%)]">
-              <div aria-hidden="true" className="size-[0.5rem] bg-background" />
-              <p className="whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-none">
-                {plan.label ?? `Plan ${String(index + 1).padStart(2, "0")}`}
-              </p>
-            </div>
-          </motion.div>
-          <div className="flex grow flex-col bg-card p-[clamp(1.25rem,2.4vw,2rem)] text-card-foreground">
-            <h3 className="font-[family-name:var(--font-body)] text-[length:var(--text-h3)] font-medium leading-[1.1] [overflow-wrap:break-word]">
-              {plan.title}
-            </h3>
-            <div className="mt-[1rem] flex flex-wrap items-baseline gap-x-[0.4rem]">
-              <p className="whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-h3)] font-medium leading-[1.1]">
-                {plan.price}
-              </p>
-              {plan.period && (
-                <p className="whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-small)] uppercase text-muted-foreground">
-                  ({plan.period})
-                </p>
-              )}
-            </div>
-            {plan.description && (
-              <p className="mt-[0.75rem] text-[length:var(--text-body)] leading-[1.45] text-balance text-muted-foreground">
-                {plan.description}
-              </p>
-            )}
-            <div aria-hidden="true" className="my-[1.25rem] h-px w-full bg-input" />
-            <ul className="flex grow flex-col gap-[0.65rem]">
-              {(plan.features ?? []).map((feature, featureIndex) => (
-                <li key={featureIndex} className="flex items-start gap-[0.65rem]">
-                  <div aria-hidden="true" className={`mt-[0.45em] size-[0.55rem] shrink-0 ${BULLETS[featureIndex % BULLETS.length]}`} />
-                  <p className="text-[length:var(--text-body)] leading-[1.45]">{feature}</p>
-                </li>
-              ))}
-            </ul>
-            {plan.button && (
-              <a href={plan.button.href ?? "#contact"} className="btn-primary mt-[1.75rem] w-full text-center">
-                <p className="btn-label">{plan.button.text}</p>
-              </a>
-            )}
-          </div>
-        </div>
-      </DepthTiltCard>
-    </motion.div>
-  );
-};
-
-const PricingFolderTabs = ({ ariaLabel, className }: PricingFolderTabsProps) => {
+export default function PricingFolderTabs({
+  ariaLabel,
+  className,
+}: PricingFolderTabsProps) {
   const { lang } = useLanguage();
+  const reduce = useReducedMotion();
+  const [activeCategory, setActiveCategory] = useState<ServiceCategory>("web-design");
 
-  const labels = {
+  const text = {
     en: {
       note: "TRANSPARENT CAD PRICING",
-      title: "Simple & Clear Packages",
-      description: "One-time website build investments with zero hidden surprises. Optional recurring care plans available separately.",
-      recurringTitle: "Optional Recurring Growth & Maintenance Services",
-      recurringDesc: "Development fees above are flat one-time investments. Hosting, ongoing maintenance, and digital growth services are billed separately so you retain complete control over your operating costs.",
-      recurringItems: [
-        { name: "Managed High-Speed Hosting & SSL", price: "Monthly CAD Plan", desc: "Ultra-fast Canadian CDN, automated daily backups & security management." },
-        { name: "Continuous Maintenance & Updates", price: "Monthly CAD Care", desc: "Regular content updates, tech audits & technical peace-of-mind." },
-        { name: "Local SEO & Growth Monitoring", price: "Monthly CAD Growth", desc: "Monthly search ranking reports, local Google profile optimization & keyword growth." },
-      ],
+      title: "Simple, Value-Focused Investment",
+      description:
+        "Clear CAD pricing with zero hidden fees. Choose between one-time website development packages or recurring monthly digital growth plans.",
+      tabWebDesign: "Web Design Packages",
+      tabWebDesignSub: "One-Time Development",
+      tabGrowth: "Digital Growth Plans",
+      tabGrowthSub: "Monthly Recurring",
+      taxDisclaimer: "All prices are in Canadian Dollars (CAD) and exclude applicable taxes.",
+      depositTitle: "50% Deposit & Payment Terms",
+      depositDesc:
+        "Website projects require a 50% deposit to begin, with the remaining balance due before official launch. Monthly growth plans are billed separately.",
+      proposalTitle: "Written Proposal Guarantee",
+      proposalDesc:
+        "Every client receives a comprehensive written proposal detailing exact scope, deliverables, timeline, and costs before work starts.",
+      thirdPartyTitle: "Hosting & Third-Party Costs",
+      thirdPartyDesc:
+        "Hosting, domain registration, advertising budgets, paid software, and third-party tools may incur separate costs.",
+      addonsTitle: "Bilingual & Custom Functionality",
+      addonsDesc:
+        "Bilingual (EN/FR) development, e-commerce stores, and complex custom integrations can be quoted separately.",
+      disclaimerTitle: "Strategic Execution Disclaimer",
+      disclaimerDesc:
+        "JOAURA delivers high-quality code and strategic optimization. No specific search engine rankings, web traffic, or sales volume are guaranteed.",
+      customQuoteTitle: "Need a tailored solution?",
+      customQuoteDesc: "Have unique requirements or a multi-phase project? We build custom scope proposals tailored to your goals.",
+      customQuoteBtn: "Request a Custom Quote",
     },
     fr: {
-      note: "TARIFICATION EN CAD CLAIRE",
-      title: "Forfaits Simples & Transparents",
-      description: "Investissements uniques de conception web sans aucune mauvaise surprise. Services mensuels d'entretien optionnels.",
-      recurringTitle: "Services Mensuels d'Entretien & Croissance (Optionnels)",
-      recurringDesc: "Les prix de développement ci-dessus sont des investissements uniques fixes. L'hébergement, la maintenance continue et les services SEO sont facturés séparément pour un contrôle total de votre budget.",
-      recurringItems: [
-        { name: "Hébergement Haute Vitesse & SSL", price: "Forfait Mensuel CAD", desc: "Serveurs ultra-rapides au Canada, sauvegardes quotidiennes & sécurité." },
-        { name: "Maintenance & Mises à Jour Continu", price: "Entretien Mensuel CAD", desc: "Mises à jour régulières du contenu, audits techniques et tranquillité d'esprit." },
-        { name: "Suivi SEO Local & Visibilité", price: "Suivi Mensuel CAD", desc: "Rapports mensuels de positionnement Google et optimisation SEO continue." },
-      ],
+      note: "TARIFICATION CLAIRE EN CAD",
+      title: "Investissement Simple et Transparent",
+      description:
+        "Prix clairs en CAD sans aucun frais caché. Choisissez entre nos forfaits uniques de création web et nos plans mensuels de croissance.",
+      tabWebDesign: "Forfaits Conception Web",
+      tabWebDesignSub: "Investissement Unique",
+      tabGrowth: "Plans de Croissance Digitale",
+      tabGrowthSub: "Mensuel Récurrent",
+      taxDisclaimer: "Tous les prix sont en dollars canadiens (CAD), taxes applicables en sus.",
+      depositTitle: "Acompte de 50 % et Modalités",
+      depositDesc:
+        "Les projets web nécessitent un acompte de 50 % pour débuter, le solde étant payable avant le lancement officiel. Les forfaits mensuels sont facturés séparément.",
+      proposalTitle: "Garantie de Proposition Écrite",
+      proposalDesc:
+        "Chaque client reçoit une proposition écrite détaillée précisant la portée exacte, les livrables, l'échéancier et les coûts avant le début des travaux.",
+      thirdPartyTitle: "Hébergement et Frais Tiers",
+      thirdPartyDesc:
+        "L'hébergement, le nom de domaine, les budgets publicitaires et les logiciels payants peuvent engendrer des frais séparés.",
+      addonsTitle: "Options Bilingues et Sur Mesure",
+      addonsDesc:
+        "Le développement bilingue (FR/EN), la boutique e-commerce et les fonctionnalités complexes font l'objet de devis sur mesure.",
+      disclaimerTitle: "Avis d'Exécution Stratégique",
+      disclaimerDesc:
+        "JOAURA garantit un travail technique et stratégique de haute qualité. Aucun classement spécifique sur Google ou volume de ventes n'est garanti.",
+      customQuoteTitle: "Besoin d'une solution sur mesure ?",
+      customQuoteDesc: "Vos besoins dépassent nos forfaits standard ? Nous élaborons un devis personnalisé adapté à vos objectifs.",
+      customQuoteBtn: "Demander un devis sur mesure",
     },
-  };
+  }[lang];
 
-  const l = labels[lang];
-  const items = lang === "fr" ? PLANS_FR : PLANS_EN;
+  const webPlans = lang === "fr" ? WEB_DESIGN_PLANS_FR : WEB_DESIGN_PLANS_EN;
+  const growthPlans = lang === "fr" ? DIGITAL_GROWTH_PLANS_FR : DIGITAL_GROWTH_PLANS_EN;
+  const activePlans = activeCategory === "web-design" ? webPlans : growthPlans;
 
   return (
-    <section aria-label={ariaLabel ?? l.title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
+    <section
+      aria-label={ariaLabel ?? text.title}
+      className={cn("relative py-[var(--section-space)] text-foreground", className)}
+    >
       <div className="mx-auto w-[var(--container)]">
-        <NudgeHeader note={l.note} title={l.title} description={l.description} />
+        <NudgeHeader
+          note={text.note}
+          title={text.title}
+          description={text.description}
+        />
 
-        {/* Main Development Pricing Grid */}
-        <div
-          className={cn(
-            "mx-auto mt-[clamp(2.5rem,5vw,4.5rem)] grid grid-cols-1 gap-[clamp(2rem,3vw,2.5rem)] lg:gap-[var(--gap)]",
-            items.length === 1 ? "max-w-[30rem]" : items.length === 2 || items.length === 4 ? "lg:grid-cols-2" : "lg:grid-cols-3",
-          )}
-        >
-          {items.map((plan, index) => (
-            <PlanCard key={index} plan={plan} index={index} />
-          ))}
+        {/* Category Switcher Tabs */}
+        <div className="mt-10 flex flex-col items-center">
+          <div className="inline-flex gap-2 p-1.5 border border-border bg-card/80 backdrop-blur-sm rounded-[var(--radius-card)]">
+            <button
+              type="button"
+              onClick={() => setActiveCategory("web-design")}
+              className={cn(
+                "flex items-center gap-2 px-5 py-2.5 text-xs font-[family-name:var(--font-label)] uppercase tracking-wider transition-all duration-200",
+                activeCategory === "web-design"
+                  ? "btn-primary"
+                  : "btn-secondary"
+              )}
+            >
+              <span className="btn-label">1. {text.tabWebDesign}</span>
+              <span className="hidden sm:inline text-[0.7rem] opacity-75">({text.tabWebDesignSub})</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveCategory("digital-growth")}
+              className={cn(
+                "flex items-center gap-2 px-5 py-2.5 text-xs font-[family-name:var(--font-label)] uppercase tracking-wider transition-all duration-200",
+                activeCategory === "digital-growth"
+                  ? "btn-primary"
+                  : "btn-secondary"
+              )}
+            >
+              <span className="btn-label">2. {text.tabGrowth}</span>
+              <span className="hidden sm:inline text-[0.7rem] opacity-75">({text.tabGrowthSub})</span>
+            </button>
+          </div>
+
+          <p className="mt-4 font-[family-name:var(--font-label)] text-xs text-muted-foreground flex items-center gap-1.5">
+            <Info className="h-3.5 w-3.5 text-accent shrink-0" />
+            {text.taxDisclaimer}
+          </p>
         </div>
 
-        {/* Separate Recurring Costs Explanation Section */}
-        <div className="mt-16 rounded-[var(--radius-card)] border border-border bg-card p-6 md:p-8 shadow-sm">
-          <h4 className="font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] font-medium mb-2">
-            {l.recurringTitle}
-          </h4>
-          <p className="text-[length:var(--text-small)] text-muted-foreground mb-6 max-w-3xl leading-relaxed">
-            {l.recurringDesc}
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {l.recurringItems.map((item, i) => (
-              <div key={i} className="flex flex-col gap-1.5 p-4 rounded-lg bg-secondary/40 border border-border">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-[family-name:var(--font-heading)] font-medium text-[length:var(--text-body)]">
-                    {item.name}
-                  </span>
+        {/* Category Cards Grid */}
+        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-3 items-stretch">
+          {activePlans.map((plan, index) => {
+            const isRec = plan.recommended;
+            return (
+              <motion.div
+                key={plan.id}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={reduce ? { duration: 0 } : { duration: 0.35, delay: index * 0.08 }}
+                className={cn(
+                  "relative flex flex-col rounded-[var(--radius-card)] p-6 sm:p-8 transition-all duration-300",
+                  isRec
+                    ? "bg-secondary text-secondary-foreground shadow-xl ring-1 ring-border scale-[1.02] lg:-translate-y-2 z-10"
+                    : "bg-card text-card-foreground border border-border/80 shadow-md hover:border-border"
+                )}
+              >
+                {/* Recommended / Badge Ribbon */}
+                {plan.badge && (
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
+                    <span
+                      className={cn(
+                        "inline-flex items-center gap-1.5 px-3.5 py-1 font-[family-name:var(--font-label)] text-xs uppercase tracking-wider shadow-sm",
+                        isRec
+                          ? "bg-foreground text-background"
+                          : "bg-muted text-muted-foreground border border-border"
+                      )}
+                    >
+                      {isRec && <Sparkles className="h-3 w-3 fill-current text-amber-400" />}
+                      {plan.badge}
+                    </span>
+                  </div>
+                )}
+
+                {/* Card Title & Subtitle */}
+                <div className="pt-2">
+                  <h3 className="font-[family-name:var(--font-heading)] text-xl font-bold tracking-tight">
+                    {plan.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed min-h-[40px]">
+                    {plan.description}
+                  </p>
                 </div>
-                <span className="font-mono text-[length:var(--text-small)] font-bold text-accent">
-                  {item.price}
-                </span>
-                <p className="text-[length:var(--text-small)] text-muted-foreground leading-relaxed mt-1">
-                  {item.desc}
-                </p>
-              </div>
-            ))}
+
+                {/* Price Display */}
+                <div className="my-6 border-y border-border/60 py-4">
+                  <div className="flex items-baseline gap-2 flex-wrap">
+                    <span className="font-[family-name:var(--font-label)] text-2xl sm:text-3xl font-extrabold tracking-tight">
+                      {plan.price}
+                    </span>
+                    <span className="font-[family-name:var(--font-label)] text-xs uppercase text-muted-foreground">
+                      {plan.period}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Deliverables List */}
+                <div className="flex-1">
+                  <p className="font-[family-name:var(--font-label)] text-xs uppercase tracking-wider text-muted-foreground mb-3 font-semibold">
+                    {lang === "fr" ? "Livrables inclus :" : "Included Deliverables:"}
+                  </p>
+                  <ul className="space-y-2.5">
+                    {plan.features.map((feat, fIdx) => (
+                      <li key={fIdx} className="flex items-start gap-2.5 text-sm leading-snug">
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Action CTA Button */}
+                <div className="mt-8 pt-4">
+                  <a
+                    href={plan.buttonHref}
+                    className={cn(
+                      "group flex w-full items-center justify-center gap-2 transition-all duration-200",
+                      isRec ? "btn-primary" : "btn-secondary"
+                    )}
+                  >
+                    <span className="btn-label">{plan.buttonText}</span>
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </a>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        {/* Custom Quote Banner */}
+        <div className="mt-12 rounded-[var(--radius-card)] border border-border bg-card/70 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
+          <div>
+            <h4 className="font-[family-name:var(--font-heading)] text-lg font-bold flex items-center gap-2">
+              <Sparkles className="h-5 w-5 text-amber-500" />
+              {text.customQuoteTitle}
+            </h4>
+            <p className="mt-1 text-sm text-muted-foreground max-w-2xl leading-relaxed">
+              {text.customQuoteDesc}
+            </p>
           </div>
+          <a
+            href="#contact"
+            className="btn-primary shrink-0 group flex items-center gap-2"
+          >
+            <span className="btn-label">{text.customQuoteBtn}</span>
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </a>
+        </div>
+
+        {/* Payment Policy & Transparency Breakdown */}
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="rounded-[var(--radius-card)] border border-border bg-card p-6 flex flex-col gap-2 shadow-sm">
+            <div className="flex items-center gap-2.5 text-foreground font-semibold font-[family-name:var(--font-heading)]">
+              <CreditCard className="h-5 w-5 text-accent" />
+              <span>{text.depositTitle}</span>
+            </div>
+            <p className="text-xs text-muted-foreground leading-relaxed mt-1">
+              {text.depositDesc}
+            </p>
+          </div>
+
+          <div className="rounded-[var(--radius-card)] border border-border bg-card p-6 flex flex-col gap-2 shadow-sm">
+            <div className="flex items-center gap-2.5 text-foreground font-semibold font-[family-name:var(--font-heading)]">
+              <FileText className="h-5 w-5 text-accent" />
+              <span>{text.proposalTitle}</span>
+            </div>
+            <p className="text-xs text-muted-foreground leading-relaxed mt-1">
+              {text.proposalDesc}
+            </p>
+          </div>
+
+          <div className="rounded-[var(--radius-card)] border border-border bg-card p-6 flex flex-col gap-2 shadow-sm">
+            <div className="flex items-center gap-2.5 text-foreground font-semibold font-[family-name:var(--font-heading)]">
+              <ShieldCheck className="h-5 w-5 text-accent" />
+              <span>{text.thirdPartyTitle}</span>
+            </div>
+            <p className="text-xs text-muted-foreground leading-relaxed mt-1">
+              {text.thirdPartyDesc}
+            </p>
+          </div>
+        </div>
+
+        {/* Disclaimers Footer Bar */}
+        <div className="mt-6 rounded-[var(--radius-card)] bg-secondary/30 border border-border/70 p-4 text-xs text-muted-foreground space-y-2">
+          <p className="leading-relaxed">
+            <strong className="text-foreground">{text.addonsTitle}:</strong> {text.addonsDesc}
+          </p>
+          <p className="leading-relaxed">
+            <strong className="text-foreground">{text.disclaimerTitle}:</strong> {text.disclaimerDesc}
+          </p>
         </div>
       </div>
     </section>
   );
-};
-
-export default PricingFolderTabs;
+}

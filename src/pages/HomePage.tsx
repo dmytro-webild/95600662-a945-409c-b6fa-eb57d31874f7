@@ -113,43 +113,8 @@ export default function HomePage() {
 
       <div id="faq" data-webild-section="FaqCommentThreads" data-webild-section-id="FaqCommentThreads-1" data-section="faq">
         <FaqCommentThreads
-          title="Frequently Asked Questions"
           avatarSrc="https://img.b2bpic.net/free-photo/smiling-happily-with-hand-hip-confident-positive-proud-friendly-attitude_1194-633391.jpg"
           avatarAlt="friendly advisor smiling"
-          items={[
-            {
-              title: "What is the typical project timeline?",
-              description: "Most Essentials and Professional websites are completed in 3 to 6 weeks, depending on content availability and custom feature scope.",
-              reactions: 5
-            },
-            {
-              title: "Do you offer bilingual English and French web development?",
-              description: "Yes! All websites can be engineered with localized English and French language switching tailored for the Quebec market.",
-              reactions: 8
-            },
-            {
-              title: "Do I own my website and code upon completion?",
-              description: "100% yes. Once paid in full, all custom code, assets, and website content are completely owned by your business.",
-              reactions: 7
-            },
-            {
-              title: "How do recurring costs work?",
-              description: "Development fees are transparent flat one-time CAD rates. Hosting, technical maintenance, and ongoing SEO are billed separately so you stay in total control.",
-              reactions: 6
-            },
-            {
-              title: "What local SEO services are included?",
-              description: "We optimize site architecture, page title metadata, speed metrics, Google Business profiles, and local Quebec target keywords.",
-              reactions: 9
-            },
-            {
-              title: "Will I work directly with the founder?",
-              description: "Yes! You communicate directly with Jordan Morales, Founder & Lead Developer, ensuring 1-on-1 personal accountability.",
-              reactions: 10
-            }
-          ]}
-          headerLabel="FAQ"
-          askerLabel="Client Q&A"
         />
       </div>
 
