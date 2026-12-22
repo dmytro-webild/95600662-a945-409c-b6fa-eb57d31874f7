@@ -4,6 +4,7 @@ import { ReactLenis } from 'lenis/react'
 import { routes } from './routes'
 import Layout from './components/Layout'
 import { reportRenderStatus } from './components/kit/renderStatus'
+import { LanguageProvider } from './context/LanguageProvider'
 
 const pages = import.meta.glob('./pages/*.tsx')
 
@@ -14,13 +15,6 @@ function getPageComponent(pageFile: string) {
   return lazy(loader as () => Promise<{ default: React.ComponentType }>)
 }
 
-// ─── Render-state probe ────────────────────────────────────────────────────
-// After every HMR (and on first mount) the iframe reports back to a Vite
-// dev-only middleware whether the page actually rendered. Bob-AI reads the
-// resulting file from inside the sandbox after each commit and uses it to
-// detect "blank preview" / "React threw on mount" failures that escape the
-// pre-commit gate (esbuild + tsc see only static errors). Sandbox-only —
-// public deploys never iframe themselves so the probe stays silent.
 const RENDER_PROBE_DELAY_MS = 1500
 const RENDER_PROBE_MIN_TEXT_LEN = 30
 
@@ -114,10 +108,6 @@ function useRenderProbe() {
   }, [])
 }
 
-// Selection bridge: Alt+click on a `[data-webild-section]` block posts the
-// section name to the parent (Webild editor) so the next /edit request can
-// be scoped surgically. Sandbox-only — the Webild editor is the parent;
-// public visitors hitting the deployed site never trigger this.
 function useWebildSelectionBridge() {
   useEffect(() => {
     if (typeof window === 'undefined') return
@@ -143,12 +133,6 @@ function useWebildSelectionBridge() {
   }, [])
 }
 
-// Open external links in a new tab. Generated content (and AI edits) frequently
-// add raw `<a href="https://other-site">` anchors; without this they'd navigate
-// the user's own site away in the same tab. A capture-phase delegate sets
-// target/rel on any cross-origin http(s) anchor right before navigation, so the
-// browser opens it in a new tab. Same-origin links and in-page anchors are left
-// untouched; CTAs routed through useButtonClick already handle this themselves.
 function useExternalLinksNewTab() {
   useEffect(() => {
     if (typeof document === 'undefined') return
@@ -179,28 +163,30 @@ function App() {
   useExternalLinksNewTab()
   useRenderProbe()
   return (
-    <ReactLenis root options={{ naiveDimensions: true }}>
-      <RenderErrorBoundary>
-        <Suspense
-          fallback={
-            <div className="flex items-center justify-center h-svh bg-background">
-              <div className="w-8 h-8 border-2 border-foreground border-t-transparent rounded-full animate-spin" />
-            </div>
-          }
-        >
-          <Routes>
-            <Route element={<Layout />}>
-              {routes.map((route) => {
-                const Page = getPageComponent(route.pageFile)
-                if (!Page) return null
-                return <Route key={route.path} path={route.path} element={<Page />} />
-              })}
-            </Route>
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </Suspense>
-      </RenderErrorBoundary>
-    </ReactLenis>
+    <LanguageProvider>
+      <ReactLenis root options={{ naiveDimensions: true }}>
+        <RenderErrorBoundary>
+          <Suspense
+            fallback={
+              <div className="flex items-center justify-center h-svh bg-background">
+                <div className="w-8 h-8 border-2 border-foreground border-t-transparent rounded-full animate-spin" />
+              </div>
+            }
+          >
+            <Routes>
+              <Route element={<Layout />}>
+                {routes.map((route) => {
+                  const Page = getPageComponent(route.pageFile)
+                  if (!Page) return null
+                  return <Route key={route.path} path={route.path} element={<Page />} />
+                })}
+              </Route>
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Suspense>
+        </RenderErrorBoundary>
+      </ReactLenis>
+    </LanguageProvider>
   )
 }
 

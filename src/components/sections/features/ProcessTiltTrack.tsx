@@ -6,6 +6,7 @@ import HorizontalScrollSection from "@/components/animation/HorizontalScrollSect
 import NudgeHeader from "@/components/kit/NudgeHeader";
 import { useImageReady } from "@/components/kit/kitMotion";
 import { MotionMedia } from "@/components/kit/Media";
+import { useLanguage } from "@/context/language";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -22,14 +23,58 @@ type ProcessTiltTrackProps = {
   className?: string;
 };
 
-const px = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1000`;
+const STEPS_EN: Step[] = [
+  {
+    title: "1. Discovery",
+    description: "Deep dive into your business, growth goals, target customers, and competitive market positioning in Quebec.",
+    imageSrc: "https://img.b2bpic.net/free-photo/businessman-designing-layout_53876-94872.jpg",
+    imageAlt: "Discovery and business goal alignment",
+  },
+  {
+    title: "2. Strategy & Design",
+    description: "Architect site structure, craft custom UI layouts, editorial typography, and conversion-oriented visual direction.",
+    imageSrc: "https://img.b2bpic.net/free-photo/web-page-design-user-interface-template-copy-space_53876-120721.jpg",
+    imageAlt: "Strategy and custom website design",
+  },
+  {
+    title: "3. Development & Optimization",
+    description: "Engineering clean, mobile-first, ultra-fast web pages with search engine optimization (SEO) built directly into the codebase.",
+    imageSrc: "https://img.b2bpic.net/free-photo/extreme-close-up-shot-lines-code-displayed-computer-monitors_482257-94050.jpg",
+    imageAlt: "Clean code development and performance testing",
+  },
+  {
+    title: "4. Launch & Support",
+    description: "Seamless website deployment, domain configuration, Google analytics setup, and ongoing founder support.",
+    imageSrc: "https://img.b2bpic.net/free-photo/financial-application-ui-pc-screen-showing-company-revenue_482257-119232.jpg",
+    imageAlt: "Launch and ongoing maintenance support",
+  },
+];
 
-const DEFAULT_ITEMS: Step[] = [
-  { title: "Listen", description: "A workshop with your team to learn what is really slowing people down.", imageSrc: px(3184292), imageAlt: "Team workshop around a table" },
-  { title: "Sketch", description: "Fast paper flows and rough screens before anything gets polished.", imageSrc: px(4219134), imageAlt: "Hand sketching with a pencil" },
-  { title: "Design", description: "Real screens, a tidy system and a prototype you can click through.", imageSrc: px(1181406), imageAlt: "Designer working on a laptop" },
-  { title: "Brand", description: "Type, colour and voice that make the product feel like yours.", imageSrc: px(6476589), imageAlt: "Brand identity sketches on a desk" },
-  { title: "Launch", description: "We stay close through build and the first weeks with real users.", imageSrc: px(1714208), imageAlt: "Website open on a laptop" },
+const STEPS_FR: Step[] = [
+  {
+    title: "1. Découverte & Analyse",
+    description: "Compréhension approfondie de votre entreprise, vos objectifs de croissance et votre clientèle cible au Québec.",
+    imageSrc: "https://img.b2bpic.net/free-photo/businessman-designing-layout_53876-94872.jpg",
+    imageAlt: "Phase de découverte et objectifs",
+  },
+  {
+    title: "2. Stratégie & Design",
+    description: "Conception de l'architecture du site, création d'interfaces sur mesure et optimisation de la conversion.",
+    imageSrc: "https://img.b2bpic.net/free-photo/web-page-design-user-interface-template-copy-space_53876-120721.jpg",
+    imageAlt: "Stratégie et design de site web",
+  },
+  {
+    title: "3. Développement & SEO",
+    description: "Intégration technique mobile-first, rapidité de chargement exceptionnelle et référencement naturel optimisé.",
+    imageSrc: "https://img.b2bpic.net/free-photo/extreme-close-up-shot-lines-code-displayed-computer-monitors_482257-94050.jpg",
+    imageAlt: "Développement web et tests de performance",
+  },
+  {
+    title: "4. Lancement & Support",
+    description: "Mise en ligne fluide, configuration Google Analytics, nom de domaine et accompagnement continu.",
+    imageSrc: "https://img.b2bpic.net/free-photo/financial-application-ui-pc-screen-showing-company-revenue_482257-119232.jpg",
+    imageAlt: "Lancement et support continu",
+  },
 ];
 
 const TONES = [
@@ -121,12 +166,6 @@ const StepCard = ({ item, index, x, drift, reduce, stepLabel, fileLabel }: CardP
 };
 
 const ProcessTiltTrack = ({
-  note = "step by step",
-  title = "How we work",
-  description,
-  stepLabel = "Step",
-  fileLabel = "Image.jpg",
-  items = DEFAULT_ITEMS,
   ariaLabel,
   className,
 }: ProcessTiltTrackProps) => {
@@ -135,19 +174,40 @@ const ProcessTiltTrack = ({
   const x = useMotionValue(0);
   const { scrollYProgress } = useScroll({ target: trackRef, offset: ["start end", "end start"] });
   const drift = useTransform(scrollYProgress, (p) => `${-SHIFT + clamp01(p) * 2 * SHIFT}%`);
+  const { lang } = useLanguage();
+
+  const labels = {
+    en: {
+      note: "CUSTOMER JOURNEY",
+      title: "The 4-Stage JOAURA Process",
+      description: "A simple, stress-free path from initial idea to high-converting website.",
+      stepLabel: "Phase",
+      fileLabel: "Process.jpg",
+    },
+    fr: {
+      note: "PARCOURS CLIENT",
+      title: "Le Processus JOAURA en 4 Étapes",
+      description: "Un parcours simple et structuré, de l'idée initiale jusqu'à la mise en ligne.",
+      stepLabel: "Étape",
+      fileLabel: "Processus.jpg",
+    },
+  };
+
+  const l = labels[lang];
+  const items = lang === "fr" ? STEPS_FR : STEPS_EN;
 
   return (
-    <section data-scene aria-label={ariaLabel ?? title ?? "Process"} className={cn("relative pb-[var(--section-space)] text-foreground", className)}>
+    <section data-scene aria-label={ariaLabel ?? l.title} className={cn("relative pb-[var(--section-space)] text-foreground", className)}>
       <div ref={trackRef}>
         <HorizontalScrollSection
           progress={false}
           compact
           x={x}
-          header={<NudgeHeader note={note} title={title} description={description} className="ml-[calc(50%-min(100vw-2*var(--gutter),var(--max-w))/2)] w-[min(100vw-2*var(--gutter),var(--max-w))]" />}
+          header={<NudgeHeader note={l.note} title={l.title} description={l.description} className="ml-[calc(50%-min(100vw-2*var(--gutter),var(--max-w))/2)] w-[min(100vw-2*var(--gutter),var(--max-w))]" />}
           trackClassName="items-stretch gap-[clamp(1rem,2.5vw,2.5rem)] px-[calc((100vw-min(100vw-2*var(--gutter),var(--max-w)))/2)] py-[1.5rem]"
         >
           {items.map((item, index) => (
-            <StepCard key={index} item={item} index={index} x={x} drift={reduce ? undefined : drift} reduce={reduce} stepLabel={stepLabel} fileLabel={fileLabel} />
+            <StepCard key={index} item={item} index={index} x={x} drift={reduce ? undefined : drift} reduce={reduce} stepLabel={l.stepLabel} fileLabel={l.fileLabel} />
           ))}
         </HorizontalScrollSection>
       </div>

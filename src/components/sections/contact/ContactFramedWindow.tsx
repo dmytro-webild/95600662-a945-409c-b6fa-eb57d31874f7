@@ -7,46 +7,23 @@ import NudgeHeader from "@/components/kit/NudgeHeader";
 import NudgeFrame from "@/components/kit/NudgeFrame";
 import Media, { MotionMedia } from "@/components/kit/Media";
 import { useSiteForm } from "@/components/kit/submitForm";
+import { useLanguage } from "@/context/language";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type Photo = { imageSrc: string; imageAlt?: string };
 
 type ContactFramedWindowProps = {
-  title?: string;
-  nameLabel?: string;
-  emailLabel?: string;
-  extraLabel?: string;
-  messageLabel?: string;
-  submitText?: string;
-  successText?: string;
-  sendingText?: string;
-  errorText?: string;
-  caption?: string;
-  chip?: string;
-  images?: Photo[];
   ariaLabel?: string;
   className?: string;
 };
 
 const defaults: Photo[] = [
-  { imageSrc: "https://images.pexels.com/photos/3797991/pexels-photo-3797991.jpeg?auto=compress&cs=tinysrgb&w=1400", imageAlt: "Sketches and a model on a desk" },
-  { imageSrc: "https://images.pexels.com/photos/9218551/pexels-photo-9218551.jpeg?auto=compress&cs=tinysrgb&w=1400", imageAlt: "Desk by a big window" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/professional-employee-analyzing-business-data-pc-copy-space-screen_482257-122713.jpg", imageAlt: "Montreal workspace and computer setup" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/person-holding-white-smartphone-screen-mockup_9975-133800.jpg", imageAlt: "Mobile website design preview mockup" },
 ];
 
 const ContactFramedWindow = ({
-  title = "Say hello",
-  nameLabel = "Name",
-  emailLabel = "Email",
-  extraLabel = "Company",
-  messageLabel = "Message",
-  submitText = "Send message",
-  successText = "Thanks, we will write back within two days",
-  sendingText = "Sending...",
-  errorText = "Not sent, please try again",
-  caption = "our desk, come by!",
-  chip = "IMAGE.JPG",
-  images = defaults,
   ariaLabel,
   className,
 }: ContactFramedWindowProps) => {
@@ -59,6 +36,9 @@ const ContactFramedWindow = ({
   const [slide, setSlide] = useState({ current: 0, previous: -1, round: 0 });
   const { scrollYProgress } = useScroll({ target: windowRef, offset: ["start end", "end start"] });
   const drift = useTransform(scrollYProgress, [0, 1], ["-5%", "5%"]);
+  const { lang } = useLanguage();
+
+  const images = defaults;
   const count = images.length;
 
   useEffect(() => {
@@ -87,11 +67,51 @@ const ContactFramedWindow = ({
     return () => window.clearInterval(id);
   }, [inView, reduce, count]);
 
-  const fields = [
-    { name: "name", label: nameLabel, type: "text", wide: false, required: true },
-    { name: "email", label: emailLabel, type: "email", wide: false, required: true },
-    ...(extraLabel ? [{ name: "extra", label: extraLabel, type: "text", wide: true, required: false }] : []),
-  ];
+  const labels = {
+    en: {
+      note: "START YOUR PROJECT",
+      title: "Let's Build Your Website",
+      description: "Fill out the inquiry form below or email us directly at . We respond within 24 hours.",
+      nameLabel: "Full Name",
+      businessLabel: "Business Name",
+      emailLabel: "Work Email",
+      phoneLabel: "Phone Number",
+      serviceLabel: "Service Required",
+      budgetLabel: "Estimated Budget (CAD)",
+      messageLabel: "Project Description & Goals",
+      submitText: "Send Inquiry",
+      sendingText: "Sending inquiry...",
+      successText: "Thank you! Your inquiry has been sent. We will respond within 24 hours.",
+      errorText: "Submission failed. Please try again or email ",
+      caption: "Montreal studio • Now booking Q3",
+      chip: "MONTREAL.QC",
+      directEmailTitle: "Direct Email Inquiry",
+      directEmail: "",
+    },
+    fr: {
+      note: "COMMENCER VOTRE PROJET",
+      title: "Concevons Votre Site Web",
+      description: "Remplissez le formulaire ci-dessous ou écrivez-nous directement à . Réponse sous 24h.",
+      nameLabel: "Nom Complet",
+      businessLabel: "Nom de l'Entreprise",
+      emailLabel: "Courriel Professionnel",
+      phoneLabel: "Numéro de Téléphone",
+      serviceLabel: "Service Requis",
+      budgetLabel: "Budget Estimé (CAD)",
+      messageLabel: "Description du Projet & Objectifs",
+      submitText: "Envoyer la Demande",
+      sendingText: "Envoi en cours...",
+      successText: "Merci! Votre demande a été envoyée. Nous vous répondrons d'ici 24 heures.",
+      errorText: "Échec de l'envoi. Veuillez réespérer ou nous contacter à ",
+      caption: "Studio Montréal • Inscriptions Q3",
+      chip: "MONTRÉAL.QC",
+      directEmailTitle: "Courriel Direct",
+      directEmail: "",
+    },
+  };
+
+  const l = labels[lang];
+
   const current = images[slide.current] ?? images[0];
   const previous = slide.previous >= 0 ? images[slide.previous] : undefined;
   const imgReady = useImageReady(windowRef, inView);
@@ -99,39 +119,125 @@ const ContactFramedWindow = ({
   const hidden = slide.round === 0 ? "inset(100% 0% 0% 0%)" : "inset(0% 0% 0% 100%)";
 
   return (
-    <section aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
+    <section aria-label={ariaLabel ?? l.title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
       <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-[clamp(3rem,5vw,5rem)] lg:grid-cols-2 lg:items-stretch">
         <div className="flex flex-col">
-          <NudgeHeader title={title} align="left" />
+          <NudgeHeader note={l.note} title={l.title} description={l.description} align="left" />
+
+          {/* Business Email Banner */}
+          <div className="mt-6 flex items-center justify-between gap-4 rounded-xl border border-border bg-secondary/50 p-4">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/20 text-accent font-mono text-sm">
+                ✉
+              </div>
+              <div>
+                <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">{l.directEmailTitle}</p>
+                <a href={`mailto:${l.directEmail}`} className="font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] font-bold text-foreground hover:underline">
+                  {l.directEmail}
+                </a>
+              </div>
+            </div>
+            <a href={`mailto:${l.directEmail}`} className="btn-secondary h-9 px-4 text-xs">
+              Copy / Mail
+            </a>
+          </div>
+
           <motion.form
             onSubmit={form.onSubmit}
             initial={reduce ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "0px 0px -10% 0px" }}
             transition={{ duration: kit.base, ease: kit.ease, delay: 0.15 }}
-            className="mt-[clamp(2.5rem,5vw,4.5rem)] grid grid-cols-1 gap-x-[1rem] gap-y-[1.25rem] sm:grid-cols-2"
+            className="mt-8 grid grid-cols-1 gap-x-[1rem] gap-y-[1.25rem] sm:grid-cols-2"
           >
             {form.honeypot}
-            {fields.map((field) => (
-              <label key={field.name} className={cn("flex min-w-0 flex-col gap-[0.5rem]", field.wide && "sm:col-span-2")}>
-                <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)]">{field.label}</p>
-                <input
-                  name={field.name}
-                  type={field.type}
-                  required={field.required}
-                  className="w-full min-w-0 rounded-none bg-card px-[1rem] py-[0.875rem] text-[length:var(--text-body)] text-card-foreground outline-none ring-foreground transition-shadow focus:ring-[1.5px]"
-                />
-              </label>
-            ))}
+            
+            {/* Full Name */}
+            <label className="flex min-w-0 flex-col gap-[0.5rem]">
+              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)]">{l.nameLabel} *</p>
+              <input
+                name="name"
+                type="text"
+                required
+                placeholder="John Doe"
+                className="w-full min-w-0 rounded-none bg-card px-[1rem] py-[0.875rem] text-[length:var(--text-body)] text-card-foreground outline-none ring-foreground transition-shadow focus:ring-[1.5px]"
+              />
+            </label>
+
+            {/* Business Name */}
+            <label className="flex min-w-0 flex-col gap-[0.5rem]">
+              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)]">{l.businessLabel}</p>
+              <input
+                name="extra"
+                type="text"
+                placeholder="Acme Co."
+                className="w-full min-w-0 rounded-none bg-card px-[1rem] py-[0.875rem] text-[length:var(--text-body)] text-card-foreground outline-none ring-foreground transition-shadow focus:ring-[1.5px]"
+              />
+            </label>
+
+            {/* Email */}
+            <label className="flex min-w-0 flex-col gap-[0.5rem]">
+              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)]">{l.emailLabel} *</p>
+              <input
+                name="email"
+                type="email"
+                required
+                placeholder=""
+                className="w-full min-w-0 rounded-none bg-card px-[1rem] py-[0.875rem] text-[length:var(--text-body)] text-card-foreground outline-none ring-foreground transition-shadow focus:ring-[1.5px]"
+              />
+            </label>
+
+            {/* Phone */}
+            <label className="flex min-w-0 flex-col gap-[0.5rem]">
+              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)]">{l.phoneLabel}</p>
+              <input
+                name="phone"
+                type="tel"
+                placeholder=""
+                className="w-full min-w-0 rounded-none bg-card px-[1rem] py-[0.875rem] text-[length:var(--text-body)] text-card-foreground outline-none ring-foreground transition-shadow focus:ring-[1.5px]"
+              />
+            </label>
+
+            {/* Service Required */}
             <label className="flex min-w-0 flex-col gap-[0.5rem] sm:col-span-2">
-              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)]">{messageLabel}</p>
+              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)]">{l.serviceLabel} *</p>
+              <select
+                name="service"
+                required
+                className="w-full min-w-0 rounded-none bg-card px-[1rem] py-[0.875rem] text-[length:var(--text-body)] text-card-foreground outline-none ring-foreground transition-shadow focus:ring-[1.5px]"
+              >
+                <option value="Web Design & Development">{lang === "fr" ? "Design & Développement Web" : "Web Design & Development"}</option>
+                <option value="Digital Growth & Local SEO">{lang === "fr" ? "Croissance Digitale & SEO Local" : "Digital Growth & Local SEO"}</option>
+                <option value="E-Commerce Store">{lang === "fr" ? "Boutique E-Commerce" : "Custom E-Commerce Store"}</option>
+                <option value="Full Website & Growth Strategy">{lang === "fr" ? "Forfait Complet (Site + SEO)" : "Full Package (Website + SEO Strategy)"}</option>
+              </select>
+            </label>
+
+            {/* Estimated Budget */}
+            <label className="flex min-w-0 flex-col gap-[0.5rem] sm:col-span-2">
+              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)]">{l.budgetLabel}</p>
+              <select
+                name="budget"
+                className="w-full min-w-0 rounded-none bg-card px-[1rem] py-[0.875rem] text-[length:var(--text-body)] text-card-foreground outline-none ring-foreground transition-shadow focus:ring-[1.5px]"
+              >
+                <option value="Essential Scope">{lang === "fr" ? "Projet Essentiel (CAD)" : "Essential Scope (CAD)"}</option>
+                <option value="Growth Scope">{lang === "fr" ? "Projet Croissance (CAD)" : "Growth Scope (CAD)"}</option>
+                <option value="Custom Scope">{lang === "fr" ? "Sur Mesure / Custom (CAD)" : "Custom Scope (CAD)"}</option>
+              </select>
+            </label>
+
+            {/* Message / Project Details */}
+            <label className="flex min-w-0 flex-col gap-[0.5rem] sm:col-span-2">
+              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)]">{l.messageLabel} *</p>
               <textarea
                 name="message"
-                rows={5}
+                rows={4}
                 required
+                placeholder="Tell us about your business, current website, timeline, and goals..."
                 className="w-full resize-none rounded-none bg-card px-[1rem] py-[0.875rem] text-[length:var(--text-body)] text-card-foreground outline-none ring-foreground transition-shadow focus:ring-[1.5px]"
               />
             </label>
+
             <div className="flex flex-wrap items-center gap-[1rem] pt-[0.5rem] sm:col-span-2">
               <button type="submit" disabled={form.sent || form.sending} aria-live="polite" className="btn-primary group gap-[0.75rem] pl-[0.4rem]">
                 <div aria-hidden="true" className="grid size-[2.05rem] place-items-center bg-secondary text-secondary-foreground transition-colors duration-[var(--dur-fast)] group-hover:bg-background group-focus-visible:bg-background">
@@ -139,9 +245,9 @@ const ContactFramedWindow = ({
                     <path d="M3 4l4 4-4 4M8.5 4l4 4-4 4" />
                   </svg>
                 </div>
-                <p className="btn-label">{form.sending ? sendingText : form.failed ? errorText : submitText}</p>
+                <p className="btn-label">{form.sending ? l.sendingText : form.failed ? l.errorText : l.submitText}</p>
               </button>
-              {form.sent && <p role="status" className="text-[length:var(--text-small)] text-muted-foreground">{successText}</p>}
+              {form.sent && <p role="status" className="text-[length:var(--text-small)] text-emerald-600 font-medium">{l.successText}</p>}
             </div>
           </motion.form>
         </div>
@@ -172,16 +278,16 @@ const ContactFramedWindow = ({
                 </motion.div>
               </motion.div>
             </div>
-            {chip && (
+            {l.chip && (
               <div className="absolute right-[0.875rem] top-[0.875rem] flex items-center gap-[0.5rem] bg-deep px-[0.5rem] py-[0.375rem] text-deep-foreground">
                 <div aria-hidden="true" className="grid size-[1.1rem] place-items-center bg-secondary">
                   <div className="size-[0.4rem] bg-deep" />
                 </div>
-                <p className="whitespace-nowrap font-mono text-[length:var(--text-label)] uppercase leading-none">{chip}</p>
+                <p className="whitespace-nowrap font-mono text-[length:var(--text-label)] uppercase leading-none">{l.chip}</p>
               </div>
             )}
           </NudgeFrame>
-          {caption && (
+          {l.caption && (
             <motion.p
               initial={reduce ? false : { scale: 0.6, rotate: -10, opacity: 0 }}
               whileInView={{ scale: 1, rotate: -2, opacity: 1 }}
@@ -189,7 +295,7 @@ const ContactFramedWindow = ({
               transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 400, damping: 16, delay: 0.5 }}
               className="mr-[clamp(0.5rem,3vw,2rem)] bg-muted px-[1rem] py-[0.5rem] font-[family-name:var(--font-script,var(--font-heading))] text-[length:var(--text-h3)] leading-[1.1] text-foreground"
             >
-              {caption}
+              {l.caption}
             </motion.p>
           )}
         </div>
