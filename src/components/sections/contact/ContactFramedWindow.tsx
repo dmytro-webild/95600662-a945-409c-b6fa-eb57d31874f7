@@ -19,8 +19,8 @@ type ContactFramedWindowProps = {
 };
 
 const defaults: Photo[] = [
-  { imageSrc: "https://img.b2bpic.net/free-photo/professional-employee-analyzing-business-data-pc-copy-space-screen_482257-122713.jpg", imageAlt: "Montreal workspace and computer setup" },
-  { imageSrc: "https://img.b2bpic.net/free-photo/person-holding-white-smartphone-screen-mockup_9975-133800.jpg", imageAlt: "Mobile website design preview mockup" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/professional-employee-analyzing-business-data-pc-copy-space-screen_482257-122713.jpg?_wi=1", imageAlt: "Montreal workspace and computer setup" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/person-holding-white-smartphone-screen-mockup_9975-133800.jpg?_wi=1", imageAlt: "Mobile website design preview mockup" },
 ];
 
 const ContactFramedWindow = ({

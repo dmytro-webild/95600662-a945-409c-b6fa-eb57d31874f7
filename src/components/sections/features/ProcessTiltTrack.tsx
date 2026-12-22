@@ -27,25 +27,25 @@ const STEPS_EN: Step[] = [
   {
     title: "1. Discovery",
     description: "Deep dive into your business, growth goals, target customers, and competitive market positioning in Quebec.",
-    imageSrc: "https://img.b2bpic.net/free-photo/businessman-designing-layout_53876-94872.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/businessman-designing-layout_53876-94872.jpg?_wi=1",
     imageAlt: "Discovery and business goal alignment",
   },
   {
     title: "2. Strategy & Design",
     description: "Architect site structure, craft custom UI layouts, editorial typography, and conversion-oriented visual direction.",
-    imageSrc: "https://img.b2bpic.net/free-photo/web-page-design-user-interface-template-copy-space_53876-120721.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/web-page-design-user-interface-template-copy-space_53876-120721.jpg?_wi=1",
     imageAlt: "Strategy and custom website design",
   },
   {
     title: "3. Development & Optimization",
     description: "Engineering clean, mobile-first, ultra-fast web pages with search engine optimization (SEO) built directly into the codebase.",
-    imageSrc: "https://img.b2bpic.net/free-photo/extreme-close-up-shot-lines-code-displayed-computer-monitors_482257-94050.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/extreme-close-up-shot-lines-code-displayed-computer-monitors_482257-94050.jpg?_wi=1",
     imageAlt: "Clean code development and performance testing",
   },
   {
     title: "4. Launch & Support",
     description: "Seamless website deployment, domain configuration, Google analytics setup, and ongoing founder support.",
-    imageSrc: "https://img.b2bpic.net/free-photo/financial-application-ui-pc-screen-showing-company-revenue_482257-119232.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/financial-application-ui-pc-screen-showing-company-revenue_482257-119232.jpg?_wi=1",
     imageAlt: "Launch and ongoing maintenance support",
   },
 ];
@@ -54,25 +54,25 @@ const STEPS_FR: Step[] = [
   {
     title: "1. Découverte & Analyse",
     description: "Compréhension approfondie de votre entreprise, vos objectifs de croissance et votre clientèle cible au Québec.",
-    imageSrc: "https://img.b2bpic.net/free-photo/businessman-designing-layout_53876-94872.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/businessman-designing-layout_53876-94872.jpg?_wi=2",
     imageAlt: "Phase de découverte et objectifs",
   },
   {
     title: "2. Stratégie & Design",
     description: "Conception de l'architecture du site, création d'interfaces sur mesure et optimisation de la conversion.",
-    imageSrc: "https://img.b2bpic.net/free-photo/web-page-design-user-interface-template-copy-space_53876-120721.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/web-page-design-user-interface-template-copy-space_53876-120721.jpg?_wi=2",
     imageAlt: "Stratégie et design de site web",
   },
   {
     title: "3. Développement & SEO",
     description: "Intégration technique mobile-first, rapidité de chargement exceptionnelle et référencement naturel optimisé.",
-    imageSrc: "https://img.b2bpic.net/free-photo/extreme-close-up-shot-lines-code-displayed-computer-monitors_482257-94050.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/extreme-close-up-shot-lines-code-displayed-computer-monitors_482257-94050.jpg?_wi=2",
     imageAlt: "Développement web et tests de performance",
   },
   {
     title: "4. Lancement & Support",
     description: "Mise en ligne fluide, configuration Google Analytics, nom de domaine et accompagnement continu.",
-    imageSrc: "https://img.b2bpic.net/free-photo/financial-application-ui-pc-screen-showing-company-revenue_482257-119232.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/financial-application-ui-pc-screen-showing-company-revenue_482257-119232.jpg?_wi=2",
     imageAlt: "Lancement et support continu",
   },
 ];
