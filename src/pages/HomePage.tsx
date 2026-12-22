@@ -18,17 +18,17 @@ export default function HomePage() {
 
       <div id="hero" data-webild-section="HeroCanvasName" data-webild-section-id="HeroCanvasName-1" data-section="hero" data-scene>
         <HeroCanvasName
-          note="AGENCY"
+          note="ACCESSIBLE FAST-DELIVERY WEB DESIGN"
           title="JOAURA"
           notes={[
-            "Web Design & Growth",
+            "Web Design & Digital Growth",
             "Montreal, Quebec"
           ]}
-          status="Now Booking Q3"
-          description="Custom business websites & digital growth strategies engineered for Montreal and Quebec brands."
+          status="2–5 Business Day Delivery"
+          description="High-converting website design & digital growth for small businesses, freelancers, trades & startups. Premium agency visual quality at accessible CAD prices."
           primaryButton={{
-            text: "Start Project",
-            href: "#contact"
+            text: "View Packages (Starting at $499 CAD)",
+            href: "#pricing"
           }}
           tags={[
             "Web Design",

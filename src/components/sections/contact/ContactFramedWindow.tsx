@@ -206,10 +206,9 @@ const ContactFramedWindow = ({
                 required
                 className="w-full min-w-0 rounded-none bg-card px-[1rem] py-[0.875rem] text-[length:var(--text-body)] text-card-foreground outline-none ring-foreground transition-shadow focus:ring-[1.5px]"
               >
-                <option value="Web Design & Development">{lang === "fr" ? "1. Conception Web & Développement" : "1. Web Design & Development"}</option>
-                <option value="E-Commerce & Online Stores">{lang === "fr" ? "2. E-Commerce & Boutiques en Ligne" : "2. E-Commerce & Online Stores"}</option>
-                <option value="Digital Growth & Local SEO">{lang === "fr" ? "3. Croissance Digitale & SEO Local" : "3. Digital Growth & Local SEO"}</option>
-                <option value="Full Package All-in-One">{lang === "fr" ? "4. Forfait Complet Tout-en-Un" : "4. Full Package All-in-One Solution"}</option>
+                <option value="Web Design Package">{lang === "fr" ? "1. Forfait Création Web (One Page, Starter, Business, Custom)" : "1. Web Design Package (One Page, Starter, Business, Custom)"}</option>
+                <option value="Digital Growth & Local SEO">{lang === "fr" ? "2. Croissance Digitale & SEO Local (Plan Mensuel)" : "2. Digital Growth & Local SEO (Monthly Add-on)"}</option>
+                <option value="Custom Scope & E-Commerce">{lang === "fr" ? "3. Projet Sur Mesure & E-Commerce" : "3. Custom Scope & E-Commerce Project"}</option>
               </select>
             </label>
 
@@ -220,11 +219,11 @@ const ContactFramedWindow = ({
                 name="budget"
                 className="w-full min-w-0 rounded-none bg-card px-[1rem] py-[0.875rem] text-[length:var(--text-body)] text-card-foreground outline-none ring-foreground transition-shadow focus:ring-[1.5px]"
               >
-                <option value="Starter Web ($1,499 CAD)">Starter Web ($1,499 CAD)</option>
-                <option value="Business Web ($2,499 CAD)">Business Web ($2,499 CAD - Recommended)</option>
-                <option value="Premium Web ($3,999+ CAD)">Premium Web ($3,999+ CAD)</option>
-                <option value="Growth Plan ($499-$899/mo CAD)">Digital Growth Plan ($499 - $899 CAD / month)</option>
-                <option value="Custom Scope">{lang === "fr" ? "Devis sur mesure" : "Custom Scope Proposal"}</option>
+                <option value="One Page Web ($499 CAD)">One Page Website ($499 CAD)</option>
+                <option value="Starter Web ($899 CAD)">Starter Website ($899 CAD)</option>
+                <option value="Business Web ($1,499 CAD)">Business Website ($1,499 CAD - Recommended)</option>
+                <option value="Custom Web ($1,999 CAD)">Custom Website (Starting at $1,999 CAD)</option>
+                <option value="Digital Growth Add-on">Digital Growth (Optional Monthly Add-on)</option>
               </select>
             </label>
 

@@ -20,12 +20,12 @@ type HeroCanvasNameProps = {
 };
 
 const HeroCanvasName = ({
-  note = "AGENCY",
+  note = "ACCESSIBLE FAST-DELIVERY WEB DESIGN",
   title = "JOAURA",
-  status = "Now Booking Q3",
-  description = "Custom web design, e-commerce stores, digital growth & full package solutions engineered for Quebec brands.",
-  primaryButton = { text: "Start Project", href: "#contact" },
-  tags = ["Web Design", "E-Commerce", "Digital Growth", "Full Package"],
+  status = "2–5 Business Day Delivery",
+  description = "Custom website design & digital growth strategies engineered for small businesses, freelancers, trades & startups. Premium agency visual quality at accessible CAD prices.",
+  primaryButton = { text: "View Packages (Starting at $499 CAD)", href: "#pricing" },
+  tags = ["Web Design", "Digital Growth"],
   ariaLabel = "Hero section",
   className = "",
 }: HeroCanvasNameProps) => {
