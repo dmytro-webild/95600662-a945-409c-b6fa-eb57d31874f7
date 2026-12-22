@@ -206,10 +206,9 @@ const ContactFramedWindow = ({
                 required
                 className="w-full min-w-0 rounded-none bg-card px-[1rem] py-[0.875rem] text-[length:var(--text-body)] text-card-foreground outline-none ring-foreground transition-shadow focus:ring-[1.5px]"
               >
-                <option value="Web Design & Development">{lang === "fr" ? "Design & Développement Web" : "Web Design & Development"}</option>
-                <option value="Digital Growth & Local SEO">{lang === "fr" ? "Croissance Digitale & SEO Local" : "Digital Growth & Local SEO"}</option>
-                <option value="E-Commerce Store">{lang === "fr" ? "Boutique E-Commerce" : "Custom E-Commerce Store"}</option>
-                <option value="Full Website & Growth Strategy">{lang === "fr" ? "Forfait Complet (Site + SEO)" : "Full Package (Website + SEO Strategy)"}</option>
+                <option value="Web Design & Development">{lang === "fr" ? "1. Conception Web & Développement" : "1. Web Design & Development"}</option>
+                <option value="Digital Growth & Local SEO">{lang === "fr" ? "2. Croissance Digitale & SEO Local" : "2. Digital Growth & Local SEO"}</option>
+                <option value="Web Design + Digital Growth">{lang === "fr" ? "Conception Web + Croissance Digitale" : "Web Design + Digital Growth Bundle"}</option>
               </select>
             </label>
 
@@ -220,9 +219,11 @@ const ContactFramedWindow = ({
                 name="budget"
                 className="w-full min-w-0 rounded-none bg-card px-[1rem] py-[0.875rem] text-[length:var(--text-body)] text-card-foreground outline-none ring-foreground transition-shadow focus:ring-[1.5px]"
               >
-                <option value="Essential Scope">{lang === "fr" ? "Projet Essentiel (CAD)" : "Essential Scope (CAD)"}</option>
-                <option value="Growth Scope">{lang === "fr" ? "Projet Croissance (CAD)" : "Growth Scope (CAD)"}</option>
-                <option value="Custom Scope">{lang === "fr" ? "Sur Mesure / Custom (CAD)" : "Custom Scope (CAD)"}</option>
+                <option value="Starter Web ($1,499 CAD)">Starter Web ($1,499 CAD)</option>
+                <option value="Business Web ($2,499 CAD)">Business Web ($2,499 CAD - Recommended)</option>
+                <option value="Premium Web ($3,999+ CAD)">Premium Web ($3,999+ CAD)</option>
+                <option value="Growth Plan ($499-$899/mo CAD)">Digital Growth Plan ($499 - $899 CAD / month)</option>
+                <option value="Custom Scope">{lang === "fr" ? "Devis sur mesure" : "Custom Scope Proposal"}</option>
               </select>
             </label>
 
