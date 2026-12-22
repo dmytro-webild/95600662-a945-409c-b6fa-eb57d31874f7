@@ -36,11 +36,11 @@ export default function HomePage() {
           ]}
           avatars={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/closeup-confident-male-employee-white-collar-shirt-smiling-camera-standing-selfassured-agai_1258-112592.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/closeup-confident-male-employee-white-collar-shirt-smiling-camera-standing-selfassured-agai_1258-112592.jpg?_wi=1",
               imageAlt: "Closeup of confident male employee in white collar shirt smiling at camera standing selfassured agai"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-smiley-man-posing_23-2149271087.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-smiley-man-posing_23-2149271087.jpg?_wi=1",
               imageAlt: "Medium shot smiley man posing"
             }
           ]}
@@ -167,7 +167,7 @@ export default function HomePage() {
             {
               title: "Jordan Morales",
               description: "Founder & Lead Designer",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-smiling-businessman-sitting-desk-table-business-company-office_482257-16773.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/portrait-smiling-businessman-sitting-desk-table-business-company-office_482257-16773.jpg?_wi=1",
               imageAlt: "Portrait of smiling businessman sitting at desk table in business company office"
             },
             {
@@ -319,7 +319,7 @@ export default function HomePage() {
               quote: "The responsive website redesign surpassed our expectations. Professional team and flawless execution from start to finish.",
               name: "James Bennett",
               company: "Laval Construction",
-              imageSrc: "https://img.b2bpic.net/free-photo/closeup-confident-male-employee-white-collar-shirt-smiling-camera-standing-selfassured-agai_1258-112592.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/closeup-confident-male-employee-white-collar-shirt-smiling-camera-standing-selfassured-agai_1258-112592.jpg?_wi=2",
               imageAlt: "Closeup of confident male employee in white collar shirt smiling at camera standing selfassured agai",
               count: 4
             },
@@ -327,7 +327,7 @@ export default function HomePage() {
               quote: "Their search engine optimization strategy boosted our local visibility in Longueuil dramatically. Highly recommended agency.",
               name: "Abigail Murphy",
               company: "Longueuil Clinic",
-              imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-smiley-man-posing_23-2149271087.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-smiley-man-posing_23-2149271087.jpg?_wi=2",
               imageAlt: "Medium shot smiley man posing",
               count: 6
             },
@@ -335,7 +335,7 @@ export default function HomePage() {
               quote: "Working with JOAURA was seamless. Our new e-commerce site delivers outstanding speed and modern user experience.",
               name: "Nathan Carter",
               company: "Quebec Retailer",
-              imageSrc: "https://img.b2bpic.net/free-photo/closeup-confident-male-employee-white-collar-shirt-smiling-camera-standing-selfassured-agai_1258-112592.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/closeup-confident-male-employee-white-collar-shirt-smiling-camera-standing-selfassured-agai_1258-112592.jpg?_wi=3",
               imageAlt: "Closeup of confident male employee in white collar shirt smiling at camera standing selfassured agai",
               count: 3
             },
@@ -343,7 +343,7 @@ export default function HomePage() {
               quote: "Their digital growth strategy gave us a continuous stream of qualified business inquiries. Outstanding partner in Quebec.",
               name: "Olivia Ramirez",
               company: "Montreal Services",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-smiling-businessman-sitting-desk-table-business-company-office_482257-16773.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/portrait-smiling-businessman-sitting-desk-table-business-company-office_482257-16773.jpg?_wi=2",
               imageAlt: "Portrait of smiling businessman sitting at desk table in business company office",
               count: 5
             }
