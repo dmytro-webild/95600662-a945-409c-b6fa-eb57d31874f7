@@ -1,7 +1,6 @@
 import HeroCanvasName from "@/components/sections/hero/HeroCanvasName";
 import GalleryFolderStack from "@/components/sections/gallery/GalleryFolderStack";
 import ServicesCanvasBoard from "@/components/sections/features/ServicesCanvasBoard";
-import TeamPolaroidWall from "@/components/sections/team/TeamPolaroidWall";
 import FastDeliveryTrack from "@/components/sections/features/FastDeliveryTrack";
 import PricingFolderTabs from "@/components/sections/pricing/PricingFolderTabs";
 import TestimonialCommentCards from "@/components/sections/testimonial/TestimonialCommentCards";
@@ -55,10 +54,6 @@ export default function HomePage() {
 
       <div id="gallery" data-webild-section="GalleryFolderStack" data-webild-section-id="GalleryFolderStack-1" data-section="gallery" data-scene>
         <GalleryFolderStack />
-      </div>
-
-      <div id="founder" data-webild-section="TeamPolaroidWall" data-webild-section-id="TeamPolaroidWall-1" data-section="team">
-        <TeamPolaroidWall />
       </div>
 
       <div id="process" data-webild-section="FastDeliveryTrack" data-webild-section-id="FastDeliveryTrack-1" data-section="process" data-scene>
