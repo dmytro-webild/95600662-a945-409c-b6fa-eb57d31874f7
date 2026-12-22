@@ -28,7 +28,7 @@ const defaultNav: NavItem[] = [
   { name: "Services", href: "#services" },
   { name: "Portfolio", href: "#gallery" },
   { name: "Founder", href: "#founder" },
-  { name: "Process", href: "#process" },
+  { name: "Fast Delivery", href: "#process" },
   { name: "Pricing", href: "#pricing" },
   { name: "FAQ", href: "#faq" },
   { name: "Contact", href: "#contact" },

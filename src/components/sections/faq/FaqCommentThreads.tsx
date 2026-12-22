@@ -70,6 +70,12 @@ const Reaction = ({ index }: { index: number }) => {
 
 const DEFAULT_ITEMS_EN: Question[] = [
   {
+    title: "How fast will my website be delivered?",
+    description:
+      "All website projects are delivered in 2 to 5 business days (2–3 days for local service providers, 2–4 days for freelancers, and 3–5 days for small businesses & startups) with direct 1-on-1 founder execution and high-end agency polish.",
+    reactions: 16,
+  },
+  {
     title: "What is your payment policy & deposit process?",
     description:
       "Website projects require a 50% deposit to initiate work, with the final 50% balance due prior to launch. Every client receives a detailed written proposal outlining exact scope, deliverables, timeline, and costs before work begins.",
@@ -108,6 +114,12 @@ const DEFAULT_ITEMS_EN: Question[] = [
 ];
 
 const DEFAULT_ITEMS_FR: Question[] = [
+  {
+    title: "En combien de temps mon site web sera-t-il livré ?",
+    description:
+      "Tous les projets web sont livrés en 2 à 5 jours ouvrables (2-3 jours pour services locaux, 2-4 jours pour pigistes, et 3-5 jours pour PME et startups) avec un accompagnement direct du fondateur et une esthétique haut de gamme.",
+    reactions: 16,
+  },
   {
     title: "Quelle est votre politique de paiement et le processus d'acompte ?",
     description:
