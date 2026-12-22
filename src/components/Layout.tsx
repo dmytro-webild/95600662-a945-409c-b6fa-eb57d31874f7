@@ -22,7 +22,7 @@ export default function Layout() {
               href: "#gallery"
             },
             {
-              name: "Process",
+              name: "Fast Delivery",
               href: "#process"
             },
             {
@@ -64,7 +64,7 @@ export default function Layout() {
                   href: "#gallery"
                 },
                 {
-                  text: "Process",
+                  text: "Fast Delivery",
                   href: "#process"
                 },
                 {
