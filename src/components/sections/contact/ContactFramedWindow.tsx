@@ -207,8 +207,9 @@ const ContactFramedWindow = ({
                 className="w-full min-w-0 rounded-none bg-card px-[1rem] py-[0.875rem] text-[length:var(--text-body)] text-card-foreground outline-none ring-foreground transition-shadow focus:ring-[1.5px]"
               >
                 <option value="Web Design & Development">{lang === "fr" ? "1. Conception Web & Développement" : "1. Web Design & Development"}</option>
-                <option value="Digital Growth & Local SEO">{lang === "fr" ? "2. Croissance Digitale & SEO Local" : "2. Digital Growth & Local SEO"}</option>
-                <option value="Web Design + Digital Growth">{lang === "fr" ? "Conception Web + Croissance Digitale" : "Web Design + Digital Growth Bundle"}</option>
+                <option value="E-Commerce & Online Stores">{lang === "fr" ? "2. E-Commerce & Boutiques en Ligne" : "2. E-Commerce & Online Stores"}</option>
+                <option value="Digital Growth & Local SEO">{lang === "fr" ? "3. Croissance Digitale & SEO Local" : "3. Digital Growth & Local SEO"}</option>
+                <option value="Full Package All-in-One">{lang === "fr" ? "4. Forfait Complet Tout-en-Un" : "4. Full Package All-in-One Solution"}</option>
               </select>
             </label>
 
