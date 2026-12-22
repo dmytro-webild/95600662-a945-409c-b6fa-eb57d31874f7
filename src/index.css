@@ -9,15 +9,15 @@
 
 /* webild:theme-ai */
 :root {
-  --primary-cta: #121a2b;
-  --primary-cta-text: #f8faff;
-  --secondary-cta: #a9c8ff;
-  --secondary-cta-text: #121a2b;
-  --background-accent: #c2410c;
+  --primary-cta: #1b1a17;
+  --primary-cta-text: #fbf7ef;
+  --secondary-cta: #ff8a5b;
+  --secondary-cta-text: #1b1a17;
+  --background-accent: #2f4bd8;
 
-  --background: #f8faff;
-  --foreground: #121a2b;
-  --card: #ebf0fa;
+  --background: #fbf7ef;
+  --foreground: #1b1a17;
+  --card: #f1ebdf;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -25,23 +25,23 @@
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #dce7ff;
-  --muted-foreground: #535c70;
+  --muted: #f6e3b4;
+  --muted-foreground: #5f5a50;
   --accent: var(--background-accent);
   --accent-foreground: #ffffff;
-  --deep: #121a2b;
-  --deep-foreground: #f8faff;
+  --deep: #1b1a17;
+  --deep-foreground: #fbf7ef;
   --destructive: #e5484d;
   --destructive-foreground: #161616;
-  --border: #dfe5f2;
-  --input: #bec8dc;
+  --border: #e6dfd0;
+  --input: #c9c1b0;
   --ring: var(--primary-cta);
-  --tint-1: #ffc94d;
-  --tint-2: #dce7ff;
-  --tint-3: #f6a6c8;
+  --tint-1: #ffd23f;
+  --tint-2: #f6e3b4;
+  --tint-3: #7fd1ae;
 
-  --font-heading: "Unbounded", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-body: "Figtree", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-heading: "Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Work Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-label: "DM Mono", ui-monospace, Menlo, monospace;
   --font-script: "Just Me Again Down Here", "Comic Sans MS", cursive;
   --heading-weight: 700;
@@ -126,14 +126,14 @@
     margin: 0;
     background-color: var(--background);
     color: var(--foreground);
-    font-family: "Figtree", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: "Work Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-weight: 400;
     letter-spacing: -0.01em;
     min-height: 100vh;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: "Unbounded", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: "Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-weight: var(--heading-weight);
     letter-spacing: var(--heading-tracking);
     line-height: var(--heading-leading);
@@ -348,16 +348,16 @@
 [data-tone="deep"] {
   --background: var(--deep);
   --foreground: var(--deep-foreground);
-  --card: #ebf0fa;
+  --card: #f1ebdf;
   --card-foreground: var(--deep-foreground);
   --primary: var(--deep-foreground);
   --primary-foreground: var(--deep);
   --secondary: #36c5f0;
   --secondary-foreground: var(--deep-foreground);
-  --muted: #dce7ff;
-  --muted-foreground: #535c70;
-  --border: #dfe5f2;
-  --input: #bec8dc;
+  --muted: #f6e3b4;
+  --muted-foreground: #5f5a50;
+  --border: #e6dfd0;
+  --input: #c9c1b0;
   --ring: var(--deep-foreground);
   background-color: var(--background);
   color: var(--foreground);
