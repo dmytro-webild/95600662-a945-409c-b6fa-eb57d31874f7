@@ -59,7 +59,7 @@ const Pointer = ({ tone, flip }: { tone: string; flip: boolean }) => (
 
 const HeroCanvasName = ({
   note = "we are",
-  title = "Bramble",
+  title = "JOAURA",
   headlineWords,
   notes = ["Now designing for Northwind Health", "Recently shipped with Lumen AI"],
   status = "Booking projects for spring",

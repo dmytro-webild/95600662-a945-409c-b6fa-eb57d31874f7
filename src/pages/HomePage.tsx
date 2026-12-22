@@ -25,7 +25,7 @@ export default function HomePage() {
             "Montreal, Quebec"
           ]}
           status="Now Booking Q3"
-          description="Custom websites driving digital growth for Montreal brands."
+          description="Custom business websites & digital growth strategies engineered for Montreal and Quebec brands."
           primaryButton={{
             text: "Start Project",
             href: "#contact"
@@ -37,7 +37,7 @@ export default function HomePage() {
           avatars={[
             {
               imageSrc: "https://img.b2bpic.net/free-photo/closeup-confident-male-employee-white-collar-shirt-smiling-camera-standing-selfassured-agai_1258-112592.jpg?_wi=1",
-              imageAlt: "Closeup of confident male employee in white collar shirt smiling at camera standing selfassured agai"
+              imageAlt: "Closeup of confident male employee in white collar shirt smiling at camera"
             },
             {
               imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-smiley-man-posing_23-2149271087.jpg?_wi=1",
@@ -49,379 +49,112 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="gallery" data-webild-section="GalleryFolderStack" data-webild-section-id="GalleryFolderStack-1" data-section="gallery" data-scene>
-        <GalleryFolderStack
-          note="Selected Concepts"
-          title="Featured Work"
-          description="Explore custom design concepts crafted for growing Montreal businesses."
-          tabLabel="Concept"
-          linkText="View Concept"
-          fileLabel=""
-          items={[
-            {
-              title: "Apex Build Co.",
-              date: "Concept 2026",
-              description: "High-converting modern interface for commercial builders and general contractors.",
-              tags: [
-                "Construction",
-                "Lead Gen"
-              ],
-              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-prism-light-concept_23-2148599266.jpg",
-              imageAlt: "beautiful prism light refraction concept",
-              href: "#contact"
-            },
-            {
-              title: "Lumière Spa",
-              date: "Concept 2026",
-              description: "Editorial digital experience tailored for luxury wellness and esthetics clinics.",
-              tags: [
-                "Beauty & Spa",
-                "Branding"
-              ],
-              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-prism-light-deflection_23-2148599264.jpg",
-              imageAlt: "beautiful prism light deflection concept",
-              href: "#contact"
-            },
-            {
-              title: "Bistro Moderne",
-              date: "Concept 2026",
-              description: "Interactive restaurant website design with online menu and table reservations.",
-              tags: [
-                "Restaurant",
-                "UI Design"
-              ],
-              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-prism-light-concept_23-2148599230.jpg",
-              imageAlt: "beautiful prism light concept",
-              href: "#contact"
-            },
-            {
-              title: "Vanguard Realty",
-              date: "Concept 2026",
-              description: "Sleek real estate platform engineered to capture high-value property buyers.",
-              tags: [
-                "Real Estate",
-                "SEO Strategy"
-              ],
-              imageSrc: "https://img.b2bpic.net/free-photo/prism-dispersing-light-concept_23-2148599209.jpg",
-              imageAlt: "prism dispersing light concept",
-              href: "#contact"
-            }
-          ]}
-        />
-      </div>
-
       <div id="services" data-webild-section="ServicesCanvasBoard" data-webild-section-id="ServicesCanvasBoard-1" data-section="services">
-        <ServicesCanvasBoard
-          title="Core Services"
-          items={[
-            {
-              title: "Web Design",
-              description: "Custom business websites and responsive layouts built to drive leads.",
-              tags: [
-                "Custom Sites",
-                "Landing Pages",
-                "Redesigns"
-              ],
-              href: "#contact"
-            },
-            {
-              title: "Digital Growth",
-              description: "Search engine optimization and local strategy to expand reach.",
-              tags: [
-                "Organic SEO",
-                "Local Search",
-                "Visibility"
-              ],
-              href: "#contact"
-            },
-            {
-              title: "E-Commerce",
-              description: "Tailored online stores focused on seamless checkout and conversion.",
-              tags: [
-                "Online Stores",
-                "UX Design",
-                "Conversions"
-              ],
-              href: "#contact"
-            },
-            {
-              title: "Optimization",
-              description: "Continuous performance tuning and audits for long-term growth.",
-              tags: [
-                "Speed Audits",
-                "CRO Tuning",
-                "Maintenance"
-              ],
-              href: "#contact"
-            }
-          ]}
-          linkText="Start Project"
-        />
+        <ServicesCanvasBoard />
       </div>
 
-      <div id="team" data-webild-section="TeamPolaroidWall" data-webild-section-id="TeamPolaroidWall-1" data-section="team">
-        <TeamPolaroidWall
-          note="Montreal team"
-          title="Meet Our Team"
-          items={[
-            {
-              title: "Jordan Morales",
-              description: "Founder & Lead Designer",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-smiling-businessman-sitting-desk-table-business-company-office_482257-16773.jpg?_wi=1",
-              imageAlt: "Portrait of smiling businessman sitting at desk table in business company office"
-            },
-            {
-              title: "Olivia Ramirez",
-              description: "Digital Growth Lead",
-              imageSrc: "https://img.b2bpic.net/free-photo/smiley-tattoo-artist-indoors-side-view_23-2149445974.jpg",
-              imageAlt: "Smiley tattoo artist indoors side view"
-            },
-            {
-              title: "Nathan Carter",
-              description: "Senior Web Developer",
-              imageSrc: "https://img.b2bpic.net/free-photo/smiling-young-businessman-looking-camera-application-develop_1163-5298.jpg",
-              imageAlt: "Smiling young businessman looking at camera, application develop"
-            },
-            {
-              title: "Abigail Murphy",
-              description: "UX Strategy Lead",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-businesswoman-posing-with-coffee_23-2148452691.jpg",
-              imageAlt: "Portrait of businesswoman posing with coffee"
-            },
-            {
-              title: "James Bennett",
-              description: "SEO & Analytics Lead",
-              imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-man-posing-near-window_23-2148718061.jpg",
-              imageAlt: "Medium shot man posing near window"
-            },
-            {
-              title: "Chloe Turner",
-              description: "Client Success Lead",
-              imageSrc: "https://img.b2bpic.net/free-photo/smiling-beautiful-businesswoman-looking-camera_1163-5394.jpg",
-              imageAlt: "Smiling beautiful businesswoman looking at camera"
-            }
-          ]}
-        />
+      <div id="gallery" data-webild-section="GalleryFolderStack" data-webild-section-id="GalleryFolderStack-1" data-section="gallery" data-scene>
+        <GalleryFolderStack />
+      </div>
+
+      <div id="founder" data-webild-section="TeamPolaroidWall" data-webild-section-id="TeamPolaroidWall-1" data-section="team">
+        <TeamPolaroidWall />
       </div>
 
       <div id="process" data-webild-section="ProcessTiltTrack" data-webild-section-id="ProcessTiltTrack-1" data-section="process" data-scene>
-        <ProcessTiltTrack
-          note="Our Workflow"
-          title="The JOAURA Process"
-          stepLabel="Phase"
-          fileLabel="Process"
-          items={[
-            {
-              title: "Discovery",
-              description: "Uncovering your goals, audience, and market potential.",
-              imageSrc: "https://img.b2bpic.net/free-photo/businessman-designing-layout_53876-94872.jpg",
-              imageAlt: "Businessman designing layout"
-            },
-            {
-              title: "Strategy",
-              description: "Mapping site architecture, user journeys, and growth goals.",
-              imageSrc: "https://img.b2bpic.net/free-photo/webpage-content-design-website-icon_53876-120651.jpg",
-              imageAlt: "Webpage Content Design Website Icon"
-            },
-            {
-              title: "Design",
-              description: "Crafting editorial typography, layouts, and brand identity.",
-              imageSrc: "https://img.b2bpic.net/free-photo/web-page-design-user-interface-template-copy-space_53876-120721.jpg",
-              imageAlt: "Web Page Design User Interface Template Copy Space"
-            },
-            {
-              title: "Development",
-              description: "Engineering fast, SEO-optimized, and responsive web pages.",
-              imageSrc: "https://img.b2bpic.net/free-photo/extreme-close-up-shot-lines-code-displayed-computer-monitors_482257-94050.jpg",
-              imageAlt: "Extreme close up shot of lines of code displayed on computer monitors"
-            },
-            {
-              title: "Launch",
-              description: "Testing, optimizing conversion, and publishing your site.",
-              imageSrc: "https://img.b2bpic.net/free-photo/financial-application-ui-pc-screen-showing-company-revenue_482257-119232.jpg",
-              imageAlt: "Financial application UI on PC screen showing company revenue"
-            }
-          ]}
-        />
+        <ProcessTiltTrack />
       </div>
 
       <div id="pricing" data-webild-section="PricingFolderTabs" data-webild-section-id="PricingFolderTabs-1" data-section="pricing">
-        <PricingFolderTabs
-          note="Packages"
-          title="Simple Investment"
-          items={[
-            {
-              label: "Essentials",
-              title: "Essentials",
-              price: "$2,500+",
-              period: "/project",
-              description: "Perfect for small business start-ups.",
-              features: [
-                "Responsive Layout",
-                "Basic SEO",
-                "6 Months Support"
-              ],
-              button: {
-                text: "Start Now",
-                href: "#contact"
-              }
-            },
-            {
-              label: "Professional",
-              title: "Professional",
-              price: "$5,000+",
-              period: "/project",
-              description: "Ideal for established business brands.",
-              features: [
-                "Custom Design",
-                "Full SEO Package",
-                "Performance Optimization"
-              ],
-              button: {
-                text: "Start Now",
-                href: "#contact"
-              }
-            },
-            {
-              label: "Custom",
-              title: "Custom",
-              price: "Quote",
-              period: "",
-              description: "Scalable growth for your business.",
-              features: [
-                "E-commerce Functionality",
-                "Growth Strategy",
-                "Ongoing Optimization"
-              ],
-              button: {
-                text: "Contact Us",
-                href: "#contact"
-              }
-            }
-          ]}
-        />
+        <PricingFolderTabs />
       </div>
 
       <div id="testimonial" data-webild-section="TestimonialCommentCards" data-webild-section-id="TestimonialCommentCards-1" data-section="testimonial">
         <TestimonialCommentCards
-          note="Client Notes"
-          title="Client Feedback"
+          note="Client Feedback"
+          title="What Quebec Businesses Say"
           items={[
             {
               quote: "JOAURA transformed our web presence completely. Qualified leads grew significantly within the first month after launch.",
               name: "Chloe Turner",
-              company: "Montreal Boutique",
+              company: "Montreal Business Owner",
               imageSrc: "https://img.b2bpic.net/free-photo/portrait-smiling-young-woman-manager-works-office-uses-laptop-works-from-coworking-space_1258-195298.jpg",
-              imageAlt: "Portrait of smiling young woman manager works in office uses laptop works from coworking space",
+              imageAlt: "Portrait of smiling business manager",
               count: 5
             },
             {
-              quote: "The responsive website redesign surpassed our expectations. Professional team and flawless execution from start to finish.",
+              quote: "The responsive website redesign surpassed our expectations. Professional 1-on-1 execution from start to finish.",
               name: "James Bennett",
               company: "Laval Construction",
               imageSrc: "https://img.b2bpic.net/free-photo/closeup-confident-male-employee-white-collar-shirt-smiling-camera-standing-selfassured-agai_1258-112592.jpg?_wi=2",
-              imageAlt: "Closeup of confident male employee in white collar shirt smiling at camera standing selfassured agai",
-              count: 4
+              imageAlt: "Closeup of confident male client",
+              count: 5
             },
             {
-              quote: "Their search engine optimization strategy boosted our local visibility in Longueuil dramatically. Highly recommended agency.",
+              quote: "Their local SEO strategy boosted our search visibility in Longueuil dramatically. Outstanding digital partner.",
               name: "Abigail Murphy",
-              company: "Longueuil Clinic",
+              company: "Longueuil Dental Clinic",
               imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-smiley-man-posing_23-2149271087.jpg?_wi=2",
-              imageAlt: "Medium shot smiley man posing",
-              count: 6
+              imageAlt: "Clinic owner smiling",
+              count: 5
             },
             {
-              quote: "Working with JOAURA was seamless. Our new e-commerce site delivers outstanding speed and modern user experience.",
+              quote: "Working directly with the founder was seamless. Our new e-commerce site delivers outstanding speed and conversion.",
               name: "Nathan Carter",
               company: "Quebec Retailer",
               imageSrc: "https://img.b2bpic.net/free-photo/closeup-confident-male-employee-white-collar-shirt-smiling-camera-standing-selfassured-agai_1258-112592.jpg?_wi=3",
-              imageAlt: "Closeup of confident male employee in white collar shirt smiling at camera standing selfassured agai",
-              count: 3
-            },
-            {
-              quote: "Their digital growth strategy gave us a continuous stream of qualified business inquiries. Outstanding partner in Quebec.",
-              name: "Olivia Ramirez",
-              company: "Montreal Services",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-smiling-businessman-sitting-desk-table-business-company-office_482257-16773.jpg?_wi=2",
-              imageAlt: "Portrait of smiling businessman sitting at desk table in business company office",
+              imageAlt: "E-commerce client posing",
               count: 5
             }
           ]}
-          cardLabel="Feedback"
+          cardLabel="Review"
         />
       </div>
 
       <div id="faq" data-webild-section="FaqCommentThreads" data-webild-section-id="FaqCommentThreads-1" data-section="faq">
         <FaqCommentThreads
-          title="Frequently Asked"
+          title="Frequently Asked Questions"
           avatarSrc="https://img.b2bpic.net/free-photo/smiling-happily-with-hand-hip-confident-positive-proud-friendly-attitude_1194-633391.jpg"
-          avatarAlt="smiling happily with a hand on hip and confident positive proud and friendly attitude"
+          avatarAlt="friendly advisor smiling"
           items={[
             {
-              title: "What is the typical timeline?",
-              description: "Most projects are completed within 4-8 weeks depending on scope.",
-              reactions: 3
-            },
-            {
-              title: "Do you offer hosting?",
-              description: "We guide you through the hosting process to ensure maximum site speed.",
+              title: "What is the typical project timeline?",
+              description: "Most Essentials and Professional websites are completed in 3 to 6 weeks, depending on content availability and custom feature scope.",
               reactions: 5
             },
             {
-              title: "Are revisions included?",
-              description: "We provide two rounds of feedback during the design stage.",
-              reactions: 2
+              title: "Do you offer bilingual English and French web development?",
+              description: "Yes! All websites can be engineered with localized English and French language switching tailored for the Quebec market.",
+              reactions: 8
             },
             {
-              title: "Do I own my website?",
-              description: "Yes, once paid in full, your website and content are 100% yours.",
-              reactions: 4
+              title: "Do I own my website and code upon completion?",
+              description: "100% yes. Once paid in full, all custom code, assets, and website content are completely owned by your business.",
+              reactions: 7
             },
             {
-              title: "What SEO services are included?",
-              description: "We optimize site architecture, meta keywords, page speed, and local SEO to increase search ranking.",
+              title: "How do recurring costs work?",
+              description: "Development fees are transparent flat one-time CAD rates. Hosting, technical maintenance, and ongoing SEO are billed separately so you stay in total control.",
               reactions: 6
             },
             {
-              title: "How does project pricing work?",
-              description: "Our custom website packages start at $2,500+ with tailored options available for growth strategies.",
-              reactions: 3
+              title: "What local SEO services are included?",
+              description: "We optimize site architecture, page title metadata, speed metrics, Google Business profiles, and local Quebec target keywords.",
+              reactions: 9
+            },
+            {
+              title: "Will I work directly with the founder?",
+              description: "Yes! You communicate directly with Jordan Morales, Founder & Lead Developer, ensuring 1-on-1 personal accountability.",
+              reactions: 10
             }
           ]}
-          headerLabel="Question"
-          askerLabel="Client FAQ"
+          headerLabel="FAQ"
+          askerLabel="Client Q&A"
         />
       </div>
 
       <div id="contact" data-webild-section="ContactFramedWindow" data-webild-section-id="ContactFramedWindow-1" data-section="contact">
-        <ContactFramedWindow
-          title="Start Your Project"
-          submitText="Send Inquiry"
-          successText="Thank you. We will respond within 24 hours."
-          caption="Montreal studio workspace"
-          chip="MONTREAL.QC"
-          images={[
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/professional-employee-analyzing-business-data-pc-copy-space-screen_482257-122713.jpg",
-              imageAlt: "Professional employee analyzing business data on pc next to copy space screen"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/prism-dispersing-light-concept_23-2148599290.jpg",
-              imageAlt: "Prism dispersing the light concept"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/person-holding-white-smartphone-screen-mockup_9975-133800.jpg",
-              imageAlt: "Person Holding a White Smartphone Screen Mockup"
-            }
-          ]}
-          nameLabel="Full Name"
-          emailLabel="Work Email"
-          extraLabel="Company Name"
-          messageLabel="Project Details"
-          sendingText="Sending inquiry..."
-          errorText="Submission failed. Please try again."
-        />
+        <ContactFramedWindow />
       </div>
     </>
   );

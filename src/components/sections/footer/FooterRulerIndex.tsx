@@ -34,12 +34,12 @@ const formatTime = (timeZone?: string) => {
 };
 
 const FooterRulerIndex = ({
-  wordmark = "Bramble",
+  wordmark = "JOAURA",
   logoSrc,
   columns = defaultColumns,
   city = "Chicago",
   timeZone,
-  copyright = "©2026 Bramble Studio",
+  copyright = "©2026 JOAURA Studio",
   backToTop = "Back to top",
   ariaLabel,
   className = "",

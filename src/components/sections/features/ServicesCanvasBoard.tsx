@@ -1,144 +1,137 @@
-import { motion, useReducedMotion } from "motion/react";
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
-import { useKitMotion } from "@/components/kit/kitMotion";
-import NudgeHeader from "@/components/kit/NudgeHeader";
-
-const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
-
-type Service = { title: string; description?: string; tags?: string[]; href?: string; linkText?: string };
+import ParticleBento, { type ParticleBentoItem } from "@/components/showcase/ParticleBento";
+import { useLanguage } from "@/context/language";
 
 type ServicesCanvasBoardProps = {
   note?: string;
   title?: string;
   description?: string;
-  items?: Service[];
-  linkText?: string;
+  items?: ParticleBentoItem[];
   ariaLabel?: string;
   className?: string;
 };
 
-const FOLDERS = [
-  "bg-[var(--tint-3)] text-secondary-foreground",
-  "bg-secondary text-secondary-foreground",
-  "bg-[var(--tint-1)] text-secondary-foreground",
-  "bg-accent text-accent-foreground",
+const ITEMS_EN: ParticleBentoItem[] = [
+  {
+    title: "Web Design & Development",
+    description: "Custom business websites, landing pages, e-commerce, redesigns, mobile-first responsive architecture & website performance built to convert.",
+    tags: ["Custom Sites", "Landing Pages", "Redesigns", "Mobile-First", "SEO Foundation"],
+    shape: "screen",
+    href: "#contact",
+  },
+  {
+    title: "Digital Growth & Local SEO",
+    description: "Search engine optimization, Quebec local SEO, online visibility, conversion optimization, analytics & ongoing performance monitoring.",
+    tags: ["Organic SEO", "Local SEO", "CRO Tuning", "Analytics", "Quebec Reach"],
+    shape: "chart",
+    href: "#contact",
+  },
+  {
+    title: "E-Commerce & Online Stores",
+    description: "High-converting online storefronts engineered for effortless checkout, payment integration, and mobile user experience.",
+    tags: ["Online Stores", "Payment Setup", "UX Design", "Conversions"],
+    shape: "bag",
+    href: "#contact",
+  },
+  {
+    title: "Website Speed & Tech Audits",
+    description: "Deep speed tuning, code optimization, security reinforcement, and clean maintainable technical foundations.",
+    tags: ["Speed Audits", "Code Tuning", "Core Vitals", "Security"],
+    shape: "code",
+    href: "#contact",
+  },
+  {
+    title: "Brand Strategy & UX Identity",
+    description: "Editorial visual direction, brand messaging clarity, custom component design, and distinctive web identity.",
+    tags: ["Visual Identity", "UI/UX Design", "Wireframing", "Brand Voice"],
+    shape: "pen",
+    href: "#contact",
+  },
+  {
+    title: "Montreal & Quebec Search Reach",
+    description: "Localized French & English Search optimization driving qualified business inquiries across Montreal and Quebec.",
+    tags: ["Bilingual SEO", "Google Business", "Quebec Market", "Lead Capture"],
+    shape: "globe",
+    href: "#contact",
+  },
 ];
 
-const NOTES = [
-  "bg-[color-mix(in_srgb,var(--tint-3)_45%,var(--background))]",
-  "bg-[color-mix(in_srgb,var(--secondary)_45%,var(--background))]",
-  "bg-[color-mix(in_srgb,var(--tint-1)_45%,var(--background))]",
-  "bg-[color-mix(in_srgb,var(--accent)_30%,var(--background))]",
-];
-
-const TILTS = [-6, 2, -9, 6, 7, -4, 9, -2, 5, -7, 3, -5];
-const OFFSETS = [
-  "mt-[1.5rem] ml-[0.5rem]",
-  "mt-[3rem] ml-[1.5rem]",
-  "mt-0 ml-[2.5rem]",
-  "mt-[2.25rem] ml-[1rem]",
-  "mt-[0.75rem] ml-[3rem]",
-  "mt-[2.75rem] ml-0",
-  "mt-[0.5rem] ml-[2rem]",
-  "mt-[1.75rem] ml-[1.25rem]",
+const ITEMS_FR: ParticleBentoItem[] = [
+  {
+    title: "Conception Web & Développement",
+    description: "Sites web d'affaires sur mesure, pages de vente, e-commerce, refontes, architecture mobile-first et performance web.",
+    tags: ["Sites Sur Mesure", "Pages de Vente", "Refontes", "Mobile-First", "Base SEO"],
+    shape: "screen",
+    href: "#contact",
+  },
+  {
+    title: "Croissance Numérique & SEO Local",
+    description: "Référencement naturel (SEO), SEO local au Québec, visibilité en ligne, optimisation de la conversion et analyse de performance.",
+    tags: ["SEO Organique", "SEO Local", "Optimisation CRO", "Analytique", "Marché Québec"],
+    shape: "chart",
+    href: "#contact",
+  },
+  {
+    title: "E-Commerce & Boutiques en Ligne",
+    description: "Boutiques en ligne performantes conçues pour un paiement fluide, l'intégration des règlements et l'expérience mobile.",
+    tags: ["Boutiques Web", "Paiement Sécurisé", "Design UX", "Conversions"],
+    shape: "bag",
+    href: "#contact",
+  },
+  {
+    title: "Vitesse Web & Audits Techniques",
+    description: "Optimisation rapide de la vitesse, nettoyage de code, renforcement de la sécurité et bases techniques pérennes.",
+    tags: ["Audit Vitesse", "Code Optimal", "Core Vitals", "Sécurité"],
+    shape: "code",
+    href: "#contact",
+  },
+  {
+    title: "Stratégie de Marque & Identité UX",
+    description: "Direction visuelle éditoriale, clarté du message de marque, création de composants sur mesure et identité web unique.",
+    tags: ["Identité Visuelle", "Design UI/UX", "Maquettes", "Image de Marque"],
+    shape: "pen",
+    href: "#contact",
+  },
+  {
+    title: "Portée Web Montréal & Québec",
+    description: "Optimisation de recherche bilingue (français/anglais) générant des demandes de devis qualifiées dans tout le Québec.",
+    tags: ["SEO Bilingue", "Fiche Google", "Marché Québécois", "Capture de Leads"],
+    shape: "globe",
+    href: "#contact",
+  },
 ];
 
 const ServicesCanvasBoard = ({
   note,
-  title = "Core capabilities",
+  title,
   description,
-  items = [
-    { title: "Strategy", description: "We find the real problem before anyone opens a design file.", tags: ["Product Strategy", "Research", "Design Strategy", "User Flows", "Information Architecture"] },
-    { title: "Design", description: "Interfaces and brands that feel obvious the first time.", tags: ["UX Design", "UI Design", "Interaction Design", "Web Design", "Prototyping"] },
-    { title: "Systems", description: "Libraries your team can keep building with after we leave.", tags: ["Design Systems", "Component Libraries", "Design Tokens", "Responsive Design"] },
-    { title: "Motion", description: "Small moments that make a product feel alive.", tags: ["Micro-interactions", "Transitions", "Motion Direction", "Brand Animation"] },
-  ],
-  linkText = "Learn more",
+  items,
   ariaLabel,
   className,
 }: ServicesCanvasBoardProps) => {
-  const reduce = useReducedMotion();
-  const { ease, base } = useKitMotion();
-  const line = reduce ? { duration: 0 } : { duration: base * 1.4, ease };
-  const pop = (rest: number, index: number) => ({
-    hidden: { scale: 0.6, rotate: rest + (rest < 0 ? -8 : 8), opacity: 0 },
-    shown: {
-      scale: 1,
-      rotate: rest,
-      opacity: 1,
-      transition: reduce ? { duration: 0 } : { type: "spring" as const, stiffness: 420, damping: 17, delay: 0.1 + index * 0.06 },
-    },
-  });
+  const { lang } = useLanguage();
+
+  const defaultLabel = lang === "fr" ? "NOS COMPÉTENCES CLÉS" : "CORE CAPABILITIES";
+  const defaultTitle = lang === "fr" ? "Services Web & Croissance Numérique" : "Our Specialized Services";
+  const defaultDesc =
+    lang === "fr"
+      ? "Nous concevons des expériences web sur mesure axées sur la génération de prospects, la vitesse, le SEO local au Québec et des résultats mesurables."
+      : "We build custom digital experiences engineered for lead generation, speed, local Quebec SEO, and measurable business growth.";
+
+  const activeItems = items ?? (lang === "fr" ? ITEMS_FR : ITEMS_EN);
 
   return (
-    <section aria-label={ariaLabel ?? title ?? "Services"} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
-      <div className="mx-auto w-[var(--container)]">
-        <NudgeHeader note={note} title={title} description={description} />
-        <motion.div
-          initial="hidden"
-          whileInView="shown"
-          viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-          className="relative mt-[clamp(2.5rem,5vw,4.5rem)] grid grid-cols-1 lg:grid-cols-2"
-        >
-          {items.map((item, index) => {
-            const tone = index % FOLDERS.length;
-            return (
-              <motion.div
-                key={`${item.title}-${index}`}
-                initial="hidden"
-                whileInView="shown"
-                viewport={{ once: true, margin: "0px 0px -15% 0px" }}
-                className="relative flex flex-col gap-[1.5rem] px-0 py-[clamp(2rem,4vw,3.5rem)] lg:px-[clamp(1.5rem,4vw,3.5rem)]"
-              >
-                {index > 0 && (
-                  <motion.div
-                    aria-hidden="true"
-                    variants={{ hidden: { scaleX: 0 }, shown: { scaleX: 1 } }}
-                    transition={line}
-                    className={`absolute inset-x-0 top-0 h-px origin-center bg-foreground ${index < 2 ? "lg:hidden" : ""}`}
-                  />
-                )}
-                {index % 2 === 1 && (
-                  <motion.div
-                    aria-hidden="true"
-                    variants={{ hidden: { scaleY: 0 }, shown: { scaleY: 1 } }}
-                    transition={line}
-                    className="absolute inset-y-0 left-0 hidden w-px origin-center bg-foreground lg:block"
-                  />
-                )}
-                <motion.div variants={pop(0, 0)} className="flex flex-col items-start self-start">
-                  <div aria-hidden="true" className={`ml-[0.5rem] h-[0.625rem] w-[2.25rem] [clip-path:polygon(0_100%,0.625rem_0,calc(100%-0.625rem)_0,100%_100%)] ${FOLDERS[tone]}`} />
-                  <h3 className={`px-[0.5rem] py-[0.375rem] font-[family-name:var(--font-label)] text-[length:var(--text-label)] font-medium uppercase leading-none tracking-[-0.03em] whitespace-nowrap ${FOLDERS[tone]}`}>{item.title}</h3>
-                </motion.div>
-                {item.description && <p className="max-w-[32rem] text-[length:var(--text-body)] leading-[1.5] text-balance text-muted-foreground">{item.description}</p>}
-                {item.tags && item.tags.length > 0 && (
-                  <div className="flex flex-wrap items-start pb-[1rem] lg:px-[1.5rem]">
-                    {item.tags.map((tag, tagIndex) => (
-                      <motion.p
-                        key={`${tag}-${tagIndex}`}
-                        variants={pop(TILTS[(tagIndex + index * 3) % TILTS.length], tagIndex + 1)}
-                        className={`mr-[clamp(0.75rem,2vw,1.75rem)] p-[1rem] text-[length:var(--text-small)] font-medium leading-[1.4] whitespace-nowrap ${OFFSETS[(tagIndex + index) % OFFSETS.length]} ${NOTES[tone]}`}
-                      >
-                        {tag}
-                      </motion.p>
-                    ))}
-                  </div>
-                )}
-                {item.href && (
-                  <a href={item.href} className="btn-link self-start">
-                    {item.linkText ?? linkText}
-                    <svg viewBox="0 0 16 16" aria-hidden="true" className="size-[0.875rem]" fill="none" stroke="currentColor" strokeWidth="1.5">
-                      <path d="M3 8h10M9 4l4 4-4 4" />
-                    </svg>
-                  </a>
-                )}
-              </motion.div>
-            );
-          })}
-        </motion.div>
-      </div>
-    </section>
+    <ParticleBento
+      label={note ?? defaultLabel}
+      title={title ?? defaultTitle}
+      description={description ?? defaultDesc}
+      items={activeItems}
+      primaryButton={{
+        text: lang === "fr" ? "Démarrer un projet" : "Start Project",
+        href: "#contact",
+      }}
+      ariaLabel={ariaLabel}
+      className={className}
+    />
   );
 };
 

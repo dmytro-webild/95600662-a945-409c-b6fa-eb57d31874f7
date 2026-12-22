@@ -1,122 +1,164 @@
-import { useRef, useSyncExternalStore } from "react";
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { useRef } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import ImageScrollParallax from "@/components/animation/ImageScrollParallax";
 import NudgeHeader from "@/components/kit/NudgeHeader";
+import ImageScrollParallax from "@/components/animation/ImageScrollParallax";
+import { useLanguage } from "@/context/language";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
-
-type Person = { title: string; description?: string; imageSrc: string; imageAlt?: string };
 
 type TeamPolaroidWallProps = {
   note?: string;
   title?: string;
   description?: string;
-  items?: Person[];
   ariaLabel?: string;
   className?: string;
 };
 
-const px = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=800`;
-
-const defaults: Person[] = [
-  { title: "Nora Kim", description: "Founder, design lead", imageSrc: px(7006690) },
-  { title: "Eli Brooks", description: "Product designer", imageSrc: px(12311564) },
-  { title: "Ana Silva", description: "Brand designer", imageSrc: px(38197025) },
-  { title: "Marcus Bell", description: "Design engineer", imageSrc: px(36510739) },
-];
-
-const TILTS = [-3, 2, -2, 3, -3, 2, -2, 3];
-const TAGS = [
-  "bg-secondary text-secondary-foreground",
-  "bg-[var(--tint-1)] text-secondary-foreground",
-  "bg-[var(--tint-3)] text-secondary-foreground",
-  "bg-accent text-accent-foreground",
-];
-const ARROWS = ["fill-secondary", "fill-[var(--tint-1)]", "fill-[var(--tint-3)]", "fill-accent"];
-const SPEEDS = [-1, 1];
-
-const queries = ["(min-width: 1280px)", "(min-width: 880px)"];
-const subscribe = (onChange: () => void) => {
-  const lists = queries.map((query) => window.matchMedia(query));
-  lists.forEach((list) => list.addEventListener("change", onChange));
-  return () => lists.forEach((list) => list.removeEventListener("change", onChange));
-};
-const readColumns = () => (window.matchMedia(queries[0]).matches ? 4 : window.matchMedia(queries[1]).matches ? 3 : 2);
-const useColumns = () => useSyncExternalStore(subscribe, readColumns, () => 4);
-
-const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
-
-type PolaroidProps = { item: Person; index: number; columns: number; pass: MotionValue<number>; reduce: boolean };
-
-const Polaroid = ({ item, index, columns, pass, reduce }: PolaroidProps) => {
-  const column = index % columns;
-  const speed = SPEEDS[column % 2] * (columns > 2 ? 3 : 1.5);
-  const drift = useTransform(pass, (p) => `${(0.5 - clamp01(p)) * speed}rem`);
-  const tilt = TILTS[index % TILTS.length];
-  const tone = index % 4;
-  const right = index % 2 === 0;
-  const first = item.title.trim().split(/\s+/)[0] ?? item.title;
-
-  return (
-    <motion.li style={{ y: reduce ? 0 : drift }} className="min-w-0 will-change-transform">
-      <motion.div
-        initial={reduce ? false : { scale: 0.6, rotate: tilt + 8, opacity: 0 }}
-        whileInView={{ scale: 1, rotate: tilt, opacity: 1 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 17, delay: column * 0.06 }}
-        className="relative bg-background p-[clamp(0.5rem,1vw,0.75rem)] pb-[clamp(0.875rem,1.6vw,1.25rem)] shadow-lg ring-1 ring-border"
-      >
-        <div className="relative aspect-[4/5] w-full overflow-hidden">
-          <ImageScrollParallax imageSrc={item.imageSrc} imageAlt={item.imageAlt ?? item.title} strength={0.12} className="absolute inset-0 aspect-auto h-full rounded-none" />
-        </div>
-        <div className="flex flex-col gap-[0.75rem] pt-[clamp(0.75rem,1.4vw,1rem)]">
-          <h3 className="font-[family-name:var(--font-body)] text-[length:var(--text-body-lg)] font-medium leading-[1.2] tracking-[-0.01em] [overflow-wrap:anywhere]">{item.title}</h3>
-          {item.description && (
-            <p className="font-mono text-[length:var(--text-label)] uppercase leading-[1.3] tracking-[var(--label-tracking)] text-muted-foreground [overflow-wrap:anywhere]">{item.description}</p>
-          )}
-        </div>
-        <div
-          aria-hidden="true"
-          className={cn(
-            "absolute top-[-0.75rem] flex items-start",
-            right ? "right-[-0.5rem] rotate-[8deg] flex-row" : "left-[-0.5rem] -rotate-[8deg] flex-row-reverse",
-          )}
-        >
-          <p className={cn("whitespace-nowrap rounded-full border-[1.5px] border-foreground px-[0.75rem] py-[0.3rem] font-mono text-[length:var(--text-label)] uppercase leading-none", TAGS[tone])}>
-            {first}
-          </p>
-          <svg viewBox="0 0 20 20" className={cn("-mt-[0.5rem] size-[1.1rem] stroke-foreground", ARROWS[tone], right ? "" : "-scale-x-100")} strokeWidth="1.5" strokeLinejoin="round">
-            <path d="M18 2 L3 7 L9 9 L11 15 Z" />
-          </svg>
-        </div>
-      </motion.div>
-    </motion.li>
-  );
-};
-
-const TeamPolaroidWall = ({ note = "say hi!", title = "The team", description, items = defaults, ariaLabel, className }: TeamPolaroidWallProps) => {
-  const listRef = useRef<HTMLUListElement>(null);
+const TeamPolaroidWall = ({
+  ariaLabel,
+  className,
+}: TeamPolaroidWallProps) => {
   const reduce = !!useReducedMotion();
-  const columns = useColumns();
-  const { scrollYProgress: pass } = useScroll({ target: listRef, offset: ["start end", "end start"] });
+  const listRef = useRef<HTMLDivElement>(null);
+  const { lang } = useLanguage();
+
+  const content = {
+    en: {
+      note: "THE FOUNDER",
+      title: "Meet the Founder & Strategy",
+      description: "When you work with JOAURA, you work directly with me. No account managers, no diluted communication—just dedicated craftsman-level web development and digital growth.",
+      founderName: "Jordan Morales",
+      founderRole: "Founder & Lead Developer",
+      bio: "I craft custom websites designed to help ambitious businesses establish authority, attract qualified client inquiries, and achieve predictable growth in Quebec and beyond.",
+      pillarsTitle: "Why Montreal Businesses Trust JOAURA",
+      pillars: [
+        {
+          title: "Direct Founder Commitment",
+          description: "Every line of code and design decision is personally handled by the founder to guarantee high-touch service and accountability.",
+        },
+        {
+          title: "Performance & SEO Built-In",
+          description: "Lightning-fast page loading speeds, clean semantic structure, and local search optimization from day one.",
+        },
+        {
+          title: "Total Price & Scope Transparency",
+          description: "Clear fixed CAD pricing with explicit deliverables, zero hidden fees, and complete ownership of your site upon launch.",
+        },
+        {
+          title: "Ongoing Dedicated Partnership",
+          description: "We don't vanish after launch. Continuous maintenance, security monitoring, and growth strategy options keep your site thriving.",
+        },
+      ],
+    },
+    fr: {
+      note: "LE FONDATEUR",
+      title: "Rencontrez le Fondateur",
+      description: "En travaillant avec JOAURA, vous collaborez directement avec moi. Aucun intermédiaire, une communication directe et une qualité de conception web sans compromis.",
+      founderName: "Jordan Morales",
+      founderRole: "Fondateur & Développeur Principal",
+      bio: "Je conçois des sites web sur mesure pour aider les entreprises ambitieuses à établir leur autorité, générer des prospects qualifiés et accélérer leur croissance au Québec.",
+      pillarsTitle: "Pourquoi les entreprises font confiance à JOAURA",
+      pillars: [
+        {
+          title: "Engagement Direct du Fondateur",
+          description: "Chaque ligne de code et chaque détail visuel sont pris en charge directement par le fondateur pour une qualité irréprochable.",
+        },
+        {
+          title: "Performance & SEO Intégrés",
+          description: "Vitesse de chargement optimale, architecture propre et référencement naturel local (SEO) configuré dès le premier jour.",
+        },
+        {
+          title: "Transparence Totale sur les Prix",
+          description: "Des forfaits en CAD fixes et clairs, sans aucun frais caché et avec une pleine propriété de votre site web dès sa livraison.",
+        },
+        {
+          title: "Partenariat & Suivi Continu",
+          description: "Un accompagnement durable avec de la maintenance, du suivi de sécurité et de l'optimisation continue après le lancement.",
+        },
+      ],
+    },
+  };
+
+  const t = content[lang];
 
   return (
     <section
-      aria-label={ariaLabel ?? title ?? "Team"}
-      className={cn("relative z-10 flex min-h-svh flex-col justify-center overflow-x-clip bg-background bg-[linear-gradient(to_right,color-mix(in_srgb,var(--foreground)_5%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_srgb,var(--foreground)_5%,transparent)_1px,transparent_1px)] bg-[length:6.25rem_6.25rem] bg-[position:center_top] py-[var(--section-space)] text-foreground", className)}
+      aria-label={ariaLabel ?? t.title}
+      className={cn("relative z-10 overflow-x-clip bg-background py-[var(--section-space)] text-foreground", className)}
     >
       <div className="mx-auto w-[var(--container)]">
-        <NudgeHeader note={note} title={title} description={description} />
-        <ul
-          ref={listRef}
-          className="mt-[clamp(2.5rem,5vw,4.5rem)] grid grid-cols-2 gap-x-[clamp(1rem,2.5vw,2.5rem)] gap-y-[clamp(2.5rem,5vw,4rem)] pt-[1rem] lg:grid-cols-3 xl:grid-cols-4"
-        >
-          {items.map((item, index) => (
-            <Polaroid key={index} item={item} index={index} columns={columns} pass={pass} reduce={reduce} />
-          ))}
-        </ul>
+        <NudgeHeader note={t.note} title={t.title} description={t.description} />
+
+        <div ref={listRef} className="mt-[clamp(2.5rem,5vw,4.5rem)] grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+          {/* Founder Polaroid Card */}
+          <motion.div
+            initial={reduce ? false : { opacity: 0, scale: 0.94 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="lg:col-span-5 flex flex-col items-center"
+          >
+            <div className="relative w-full max-w-sm rounded-[var(--radius-card)] border border-border bg-card p-4 pb-6 shadow-xl ring-1 ring-border">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg">
+                <ImageScrollParallax
+                  imageSrc="https://img.b2bpic.net/free-photo/portrait-smiling-businessman-sitting-desk-table-business-company-office_482257-16773.jpg?_wi=1"
+                  imageAlt={t.founderName}
+                  strength={0.1}
+                  className="absolute inset-0 aspect-auto h-full rounded-none"
+                />
+              </div>
+              <div className="mt-4 flex flex-col gap-1 text-center">
+                <h3 className="font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] font-medium leading-tight">
+                  {t.founderName}
+                </h3>
+                <p className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground">
+                  {t.founderRole}
+                </p>
+                <p className="mt-2 text-[length:var(--text-small)] text-foreground/80 leading-relaxed px-2">
+                  "{t.bio}"
+                </p>
+              </div>
+              <div className="mt-4 flex justify-center">
+                <span className="inline-flex items-center rounded-full border border-border bg-secondary px-3 py-1 font-mono text-[0.7rem] uppercase text-foreground">
+                  📍 Montreal, Quebec • 1-on-1 Dedicated Support
+                </span>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Pillars of Trust */}
+          <div className="lg:col-span-7 flex flex-col gap-6">
+            <h3 className="font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] font-medium tracking-tight">
+              {t.pillarsTitle}
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {t.pillars.map((pillar, i) => (
+                <motion.div
+                  key={i}
+                  initial={reduce ? false : { opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: i * 0.1 }}
+                  className="flex flex-col gap-2 rounded-[var(--radius-card)] border border-border bg-card p-5 text-card-foreground shadow-sm"
+                >
+                  <div className="flex items-center gap-2">
+                    <div className="flex h-7 w-7 items-center justify-center rounded-full bg-secondary font-mono text-xs font-bold text-secondary-foreground">
+                      0{i + 1}
+                    </div>
+                    <h4 className="font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] font-medium leading-snug">
+                      {pillar.title}
+                    </h4>
+                  </div>
+                  <p className="text-[length:var(--text-small)] text-muted-foreground leading-relaxed">
+                    {pillar.description}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
