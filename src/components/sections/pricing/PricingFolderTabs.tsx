@@ -38,116 +38,150 @@ export type PricingFolderTabsProps = {
 
 const WEB_DESIGN_PLANS_EN: PricingPlan[] = [
   {
+    id: "one-page",
+    title: "ONE PAGE",
+    price: "Starting at $499 CAD",
+    period: "one-time investment",
+    description: "Ideal for landing pages, freelancers, contractors, tradespeople & single-service pros.",
+    features: [
+      "Custom single-page responsive design",
+      "Fast 2–5 business day delivery",
+      "Contact form & tap-to-call CTAs",
+      "Basic on-page SEO setup",
+      "Sub-1s speed optimization",
+      "Mobile & desktop responsive",
+    ],
+    buttonText: "Choose One Page",
+    buttonHref: "#contact",
+  },
+  {
     id: "starter",
     title: "STARTER",
-    price: "$1,499 CAD",
+    price: "Starting at $899 CAD",
     period: "one-time investment",
-    description: "For businesses that need a professional online presence.",
+    description: "For small businesses & local service pros needing a clean multi-page presence.",
     features: [
       "Up to 5 custom-designed pages",
-      "Responsive mobile and desktop design",
-      "Contact form and clear calls to action",
-      "Basic on-page SEO setup",
-      "Performance optimization",
-      "Website launch",
+      "Fast 2–5 business day delivery",
+      "Contact & lead capture forms",
+      "Basic on-page SEO & meta setup",
+      "Performance & speed optimization",
+      "Website launch & domain setup",
     ],
-    buttonText: "Get Started",
+    buttonText: "Choose Starter",
     buttonHref: "#contact",
   },
   {
     id: "business",
-    badge: "RECOMMENDED",
+    badge: "MOST POPULAR",
     recommended: true,
     title: "BUSINESS",
-    price: "$2,499 CAD",
+    price: "Starting at $1,499 CAD",
     period: "one-time investment",
-    description: "For businesses looking for a stronger website that generates inquiries.",
+    description: "For growing businesses, local services, restaurants & startups wanting high conversion.",
     features: [
       "Up to 10 custom-designed pages",
       "Everything in Starter",
-      "More advanced design and interactions",
-      "Lead generation optimization",
-      "Enhanced SEO foundations",
-      "Analytics integration",
-      "Additional customization",
+      "Advanced design & micro-interactions",
+      "Lead generation & booking integration",
+      "Enhanced SEO & Google Business setup",
+      "Analytics & conversion tracking",
+      "Bilingual ready (EN/FR)",
     ],
-    buttonText: "Choose This Plan",
+    buttonText: "Choose Business",
     buttonHref: "#contact",
   },
   {
-    id: "premium",
-    badge: "CUSTOM SCOPE",
-    title: "PREMIUM",
-    price: "Starting at $3,999 CAD",
+    id: "custom",
+    badge: "TAILORED SCOPE",
+    title: "CUSTOM",
+    price: "Starting at $1,999 CAD",
     period: "tailored investment",
-    description: "For businesses requiring a more advanced website.",
+    description: "For businesses requiring tailored web apps, e-commerce, or complex custom functionality.",
     features: [
-      "Custom website design and development",
-      "E-commerce or advanced functionality when required",
-      "Advanced page layouts and interactions",
-      "Enhanced performance and SEO",
-      "Custom integrations where applicable",
-      "Tailored project strategy",
+      "Custom website design & development",
+      "E-commerce store or advanced setup",
+      "Custom interactions & animations",
+      "Tailored integrations & API setup",
+      "Performance & SEO optimization",
+      "1-on-1 strategy sprint with founder",
     ],
-    buttonText: "Request a Custom Quote",
+    buttonText: "Request Custom Quote",
     buttonHref: "#contact",
   },
 ];
 
 const WEB_DESIGN_PLANS_FR: PricingPlan[] = [
   {
+    id: "one-page",
+    title: "ONE PAGE",
+    price: "À partir de $499 CAD",
+    period: "investissement unique",
+    description: "Idéal pour landing pages, pigistes, artisans, entrepreneurs et services locaux.",
+    features: [
+      "Page unique sur mesure et adaptative",
+      "Livraison rapide en 2–5 jours ouvrables",
+      "Formulaire de contact & appels directs",
+      "Configuration SEO de base",
+      "Optimisation de vitesse ultra-rapide",
+      "Adapté mobile et ordinateur",
+    ],
+    buttonText: "Choisir One Page",
+    buttonHref: "#contact",
+  },
+  {
     id: "starter",
     title: "STARTER",
-    price: "$1,499 CAD",
+    price: "À partir de $899 CAD",
     period: "investissement unique",
-    description: "Pour les entreprises nécessitant une présence en ligne professionnelle.",
+    description: "Pour PME et professionnels ayant besoin d'une présence web multi-pages professionnelle.",
     features: [
       "Jusqu'à 5 pages sur mesure",
-      "Design adaptatif mobile et ordinateur",
-      "Formulaire de contact et appels à l'action",
-      "Configuration SEO de base sur les pages",
-      "Optimisation de la performance",
-      "Lancement du site web",
+      "Livraison rapide en 2–5 jours ouvrables",
+      "Formulaires de contact et capture de leads",
+      "Configuration SEO de base et balises",
+      "Optimisation de la performance web",
+      "Lancement du site & nom de domaine",
     ],
-    buttonText: "Démarrer Starter",
+    buttonText: "Choisir Starter",
     buttonHref: "#contact",
   },
   {
     id: "business",
-    badge: "RECOMMANDÉ",
+    badge: "LE PLUS POPULAIRE",
     recommended: true,
     title: "BUSINESS",
-    price: "$2,499 CAD",
+    price: "À partir de $1,499 CAD",
     period: "investissement unique",
-    description: "Pour les entreprises cherchant un site performant qui génère des prospects.",
+    description: "Pour PME en croissance, restaurants, services et startups visant une forte conversion.",
     features: [
       "Jusqu'à 10 pages sur mesure",
       "Tout ce qui est inclus dans Starter",
-      "Design et interactions plus avancés",
-      "Optimisation de la génération de prospects",
-      "Bases SEO renforcées",
-      "Intégration d'outils analytiques",
-      "Personnalisations additionnelles",
+      "Design et micro-interactions avancées",
+      "Optimisation de génération de leads & RDV",
+      "Bases SEO renforcées & Google Business",
+      "Intégration analytique & suivi",
+      "Prêt pour architecture bilingue (FR/EN)",
     ],
-    buttonText: "Choisir ce forfait",
+    buttonText: "Choisir Business",
     buttonHref: "#contact",
   },
   {
-    id: "premium",
+    id: "custom",
     badge: "SUR MESURE",
-    title: "PREMIUM",
-    price: "À partir de $3,999 CAD",
+    title: "CUSTOM",
+    price: "À partir de $1,999 CAD",
     period: "projet personnalisé",
-    description: "Pour les entreprises nécessitant un site web plus avancé.",
+    description: "Pour entreprises nécessitant une boutique e-commerce, des applis sur mesure ou des fonctions avancées.",
     features: [
       "Design et développement web sur mesure",
-      "E-commerce ou fonctionnalités avancées si requis",
-      "Mises en page et interactions avancées",
-      "Performance et SEO renforcés",
-      "Intégrations sur mesure selon les besoins",
-      "Stratégie de projet personnalisée",
+      "Boutique e-commerce ou vitrine avancée",
+      "Interactions et animations sur mesure",
+      "Intégrations & connexions API sur mesure",
+      "Performance et SEO avancés",
+      "Sprint stratégique 1-on-1 avec le fondateur",
     ],
-    buttonText: "Demander un devis",
+    buttonText: "Demander un devis sur mesure",
     buttonHref: "#contact",
   },
 ];
@@ -156,8 +190,8 @@ const DIGITAL_GROWTH_PLANS_EN: PricingPlan[] = [
   {
     id: "growth-starter",
     title: "GROWTH STARTER",
-    price: "$499 CAD",
-    period: "/ month",
+    price: "Optional Add-on",
+    period: "monthly service",
     description: "Essential recurring digital growth & local search foundation.",
     features: [
       "SEO monitoring and improvements",
@@ -174,8 +208,8 @@ const DIGITAL_GROWTH_PLANS_EN: PricingPlan[] = [
     badge: "RECOMMENDED",
     recommended: true,
     title: "GROWTH PRO",
-    price: "$899 CAD",
-    period: "/ month",
+    price: "Optional Add-on",
+    period: "monthly service",
     description: "Comprehensive monthly growth, content tuning & conversion engine.",
     features: [
       "Everything in Growth Starter",
@@ -193,8 +227,8 @@ const DIGITAL_GROWTH_PLANS_EN: PricingPlan[] = [
     id: "custom-growth",
     badge: "ENTERPRISE",
     title: "CUSTOM GROWTH",
-    price: "Custom CAD",
-    period: "/ month",
+    price: "Custom Scope",
+    period: "monthly service",
     description: "Tailored recurring growth strategies for complex market expansion.",
     features: [
       "Custom multi-channel growth roadmap",
@@ -212,8 +246,8 @@ const DIGITAL_GROWTH_PLANS_FR: PricingPlan[] = [
   {
     id: "growth-starter",
     title: "GROWTH STARTER",
-    price: "$499 CAD",
-    period: "/ mois",
+    price: "Option Mensuelle",
+    period: "service mensuel",
     description: "Base mensuelle essentielle de croissance et référencement local.",
     features: [
       "Suivi et améliorations SEO",
@@ -230,8 +264,8 @@ const DIGITAL_GROWTH_PLANS_FR: PricingPlan[] = [
     badge: "RECOMMANDÉ",
     recommended: true,
     title: "GROWTH PRO",
-    price: "$899 CAD",
-    period: "/ mois",
+    price: "Option Mensuelle",
+    period: "service mensuel",
     description: "Moteur complet de croissance, optimisation de contenu et conversion.",
     features: [
       "Tout ce qui est inclus dans Growth Starter",
@@ -380,14 +414,21 @@ export default function PricingFolderTabs({
             </button>
           </div>
 
-          <p className="mt-4 font-[family-name:var(--font-label)] text-xs text-muted-foreground flex items-center gap-1.5">
+          <p className="mt-4 font-[family-name:var(--font-label)] text-xs text-muted-foreground flex items-center gap-1.5 text-center max-w-2xl">
             <Info className="h-3.5 w-3.5 text-accent shrink-0" />
-            {text.taxDisclaimer}
+            <span>
+              {lang === "fr"
+                ? "Tous les prix sont en CAD (taxes en sus). Délai standard de livraison de 2 à 5 jours ouvrables pour projets éligibles, débutant une fois le contenu, les éléments et le paiement reçus. Les projets complexes peuvent nécessiter un délai supplémentaire."
+                : "All prices in CAD (taxes extra). Standard delivery timeframe: 2–5 business days for eligible website projects, beginning once all required content, assets, info, and payment are received. Complex projects may require additional time."}
+            </span>
           </p>
         </div>
 
         {/* Category Cards Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-3 items-stretch">
+        <div className={cn(
+          "mt-12 grid grid-cols-1 gap-6 items-stretch",
+          activePlans.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"
+        )}>
           {activePlans.map((plan, index) => {
             const isRec = plan.recommended;
             return (

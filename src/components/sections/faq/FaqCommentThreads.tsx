@@ -72,43 +72,43 @@ const DEFAULT_ITEMS_EN: Question[] = [
   {
     title: "How fast will my website be delivered?",
     description:
-      "All website projects are delivered in 2 to 5 business days (2–3 days for local service providers, 2–4 days for freelancers, and 3–5 days for small businesses & startups) with direct 1-on-1 founder execution and high-end agency polish.",
+      "Our standard delivery timeframe is 2 to 5 business days for eligible website projects, beginning once all required content, assets, information, and payment have been received. Complex projects may require additional time.",
     reactions: 16,
   },
   {
-    title: "What is your payment policy & deposit process?",
+    title: "What is your 3-step process?",
     description:
-      "Website projects require a 50% deposit to initiate work, with the final 50% balance due prior to launch. Every client receives a detailed written proposal outlining exact scope, deliverables, timeline, and costs before work begins.",
-    reactions: 12,
+      "We replace lengthy agency processes with three simple steps: 1. Choose Your Website (Select a package and share requirements), 2. Design & Build (We create the site with premium visual polish and collect feedback), and 3. Launch (Final approval, publication, and handover).",
+    reactions: 15,
   },
   {
-    title: "Are web hosting, domain, and third-party tools included?",
+    title: "What are your Web Design package prices?",
     description:
-      "Our package prices cover website design and engineering. Web hosting, domain registration, advertising budgets, paid software, and third-party services are separate costs that we help set up transparently.",
-    reactions: 9,
-  },
-  {
-    title: "How do Web Design packages differ from Digital Growth plans?",
-    description:
-      "Web Design packages (Starter $1,499 CAD, Business $2,499 CAD, Premium $3,999+ CAD) are one-time investments for site creation. Digital Growth plans (Growth Starter $499 CAD/mo, Growth Pro $899 CAD/mo) are optional recurring monthly services for ongoing SEO & CRO.",
+      "We offer accessible CAD website packages: One Page (Starting at $499 CAD), Starter (Starting at $899 CAD), Business (Starting at $1,499 CAD), and Custom (Starting at $1,999 CAD). All pricing is clear with zero hidden fees.",
     reactions: 14,
   },
   {
-    title: "Which Web Design package is best for my business?",
+    title: "How do Digital Growth plans work?",
     description:
-      "Starter is ideal for small businesses needing up to 5 custom pages. Business ($2,499 CAD, recommended) fits companies wanting up to 10 pages, lead generation tuning, and analytics. Premium ($3,999+ CAD) is for complex sites, e-commerce, or custom integrations.",
+      "Digital Growth plans (Growth Starter, Growth Pro) are presented as optional monthly services that customers can add when needed for ongoing SEO, Google Business tuning, and conversion optimization.",
+    reactions: 12,
+  },
+  {
+    title: "Which package is right for small businesses & freelancers?",
+    description:
+      "One Page ($499 CAD) is perfect for single-page sites, landing pages, contractors, and freelancers. Starter ($899 CAD) suits small businesses wanting up to 5 pages. Business ($1,499 CAD) fits growing companies & restaurants needing up to 10 pages and lead gen tuning. Custom ($1,999 CAD) is for e-commerce and custom apps.",
     reactions: 11,
   },
   {
-    title: "Can I get a custom quote for bilingual (EN/FR) or specialized features?",
+    title: "What is your payment policy and deposit structure?",
     description:
-      "Yes! Bilingual English/French architecture, custom web portals, and specialized e-commerce features can be quoted separately based on your specific requirements.",
-    reactions: 8,
+      "Website projects require a 50% deposit to initiate work, with the remaining balance due prior to launch. Every client receives a detailed written proposal outlining exact scope, deliverables, timeline, and costs before work begins.",
+    reactions: 9,
   },
   {
-    title: "Do you guarantee search engine rankings or sales results?",
+    title: "Do you guarantee search engine rankings or sales volume?",
     description:
-      "JOAURA delivers top-tier technical development, strategic SEO foundations, and conversion optimization; however, search engine algorithms and external market variables mean no guaranteed rankings or sales figures are promised.",
+      "JOAURA delivers top-tier technical development, strategic SEO foundations, and conversion optimization; however, external market variables mean no specific rankings or sales figures are guaranteed.",
     reactions: 7,
   },
 ];
@@ -117,43 +117,43 @@ const DEFAULT_ITEMS_FR: Question[] = [
   {
     title: "En combien de temps mon site web sera-t-il livré ?",
     description:
-      "Tous les projets web sont livrés en 2 à 5 jours ouvrables (2-3 jours pour services locaux, 2-4 jours pour pigistes, et 3-5 jours pour PME et startups) avec un accompagnement direct du fondateur et une esthétique haut de gamme.",
+      "Notre délai standard de livraison est de 2 à 5 jours ouvrables pour les projets éligibles, débutant une fois l'ensemble du contenu, des éléments visuels, des informations et du paiement reçus. Les projets complexes peuvent nécessiter un délai supplémentaire.",
     reactions: 16,
   },
   {
-    title: "Quelle est votre politique de paiement et le processus d'acompte ?",
+    title: "Quel est votre processus en 3 étapes ?",
     description:
-      "Les projets de création web nécessitent un acompte de 50 % au démarrage, le solde de 50 % étant payable avant le lancement officiel. Chaque client reçoit une proposition écrite détaillée (portée, livrables, échéancier et coûts) avant le début des travaux.",
-    reactions: 12,
+      "Nous remplaçons les processus longs par trois étapes simples : 1. Choisissez Votre Site Web (sélectionnez un forfait et partagez vos besoins), 2. Design & Création (création du site avec une finition visuelle haut de gamme et ajustements), et 3. Lancement (approbation finale, publication et remise).",
+    reactions: 15,
   },
   {
-    title: "L'hébergement web, le nom de domaine et les outils tiers sont-ils inclus ?",
+    title: "Quels sont vos forfaits de création web ?",
     description:
-      "Nos prix de forfaits couvrent le design et le développement web. L'hébergement, la réservation du nom de domaine, les budgets publicitaires et les logiciels payants représentent des coûts séparés que nous vous aidons à configurer en toute transparence.",
-    reactions: 9,
-  },
-  {
-    title: "Quelle différence entre forfaits Web Design et plans de Croissance ?",
-    description:
-      "Les forfaits Web Design (Starter $1,499 CAD, Business $2,499 CAD, Premium $3,999+ CAD) sont des investissements uniques. Les plans de Croissance Digitale (Growth Starter $499 CAD/mois, Growth Pro $899 CAD/mois) sont des services mensuels optionnels pour le SEO continu.",
+      "Nous proposons des forfaits web accessibles en CAD : One Page (À partir de $499 CAD), Starter (À partir de $899 CAD), Business (À partir de $1,499 CAD) et Custom (À partir de $1,999 CAD). Tarifs clairs sans frais cachés.",
     reactions: 14,
   },
   {
-    title: "Quel forfait Web Design convient le mieux à mon entreprise ?",
+    title: "Comment fonctionnent les services de Croissance Digitale ?",
     description:
-      "Starter est idéal pour les entreprises ayant besoin d'au maximum 5 pages. Business ($2,499 CAD, recommandé) convient jusqu'à 10 pages avec optimisation de conversion et analytique. Premium ($3,999+ CAD) s'adresse aux projets complexes ou e-commerce.",
+      "Les forfaits de Croissance Digitale (Growth Starter, Growth Pro) sont présentés comme des services mensuels optionnels que vous pouvez ajouter selon vos besoins pour le SEO et l'optimisation des conversions.",
+    reactions: 12,
+  },
+  {
+    title: "Quel forfait convient le mieux aux PME et pigistes ?",
+    description:
+      "One Page ($499 CAD) est idéal pour landing pages, artisans et pigistes. Starter ($899 CAD) convient aux PME voulant jusqu'à 5 pages. Business ($1,499 CAD) s'adresse aux entreprises et restaurants visant une forte conversion. Custom ($1,999 CAD) convient au e-commerce.",
     reactions: 11,
   },
   {
-    title: "Puis-je obtenir un devis sur mesure pour un site bilingue (FR/EN) ?",
+    title: "Quelle est votre politique d'acompte et de paiement ?",
     description:
-      "Absolument ! Le développement bilingue français/anglais, les portails web spécifiques et les fonctions e-commerce sur mesure font l'objet d'un devis personnalisé adapté à vos objectifs.",
-    reactions: 8,
+      "Les projets web nécessitent un acompte de 50 % au démarrage, le solde de 50 % étant payable avant le lancement officiel. Chaque client reçoit une proposition écrite détaillée précisant portée, livrables et coûts avant le début du projet.",
+    reactions: 9,
   },
   {
     title: "Garantissez-vous des classements Google ou un volume de ventes ?",
     description:
-      "JOAURA fournit un développement technique haut de gamme, des bases SEO stratégiques et une optimisation de conversion. En raison des algorithmes externes, aucun classement ou volume de ventes n'est garanti.",
+      "JOAURA fournit un développement technique haut de gamme, des bases SEO stratégiques et une optimisation de conversion. En raison des variables du marché, aucun classement ou volume de ventes n'est garanti.",
     reactions: 7,
   },
 ];

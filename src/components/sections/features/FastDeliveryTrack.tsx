@@ -174,42 +174,42 @@ const SECTORS_FR: SectorCard[] = [
 const SPRINT_STEPS_EN = [
   {
     step: "01",
-    day: "DAY 1",
-    title: "Strategic Brief & Asset Kickoff",
-    description: "Direct 1-on-1 strategy call with the founder. We collect your branding, requirements, and goal structure instantly.",
+    label: "STEP 1",
+    title: "Choose Your Website",
+    description: "Select a package (One Page $499, Starter $899, Business $1,499, or Custom $1,999 CAD) and share your requirements, content, and branding assets.",
   },
   {
     step: "02",
-    day: "DAYS 2–3",
-    title: "Luxury Design & Build Sprint",
-    description: "We craft custom typography, responsive layouts, micro-animations, and fast mobile code tailored to your niche.",
+    label: "STEP 2",
+    title: "Design & Build",
+    description: "We create the custom website with premium agency typography, layout, micro-interactions, and fast mobile code, collecting your feedback.",
   },
   {
     step: "03",
-    day: "DAYS 4–5",
-    title: "Technical Tuning & Live Launch",
-    description: "Technical SEO setup, speed verification under 1 sec, domain connection, Google analytics, and official go-live.",
+    label: "STEP 3",
+    title: "Launch",
+    description: "Final approval, domain linking, performance tuning under 1 sec, official publication, and full handover.",
   },
 ];
 
 const SPRINT_STEPS_FR = [
   {
     step: "01",
-    day: "JOUR 1",
-    title: "Brief Stratégique & Lancement",
-    description: "Appel direct avec le fondateur. Collecte de votre contenu, objectifs et charte visuelle sans perdre de temps.",
+    label: "ÉTAPE 1",
+    title: "Choisissez Votre Site Web",
+    description: "Sélectionnez un forfait (One Page $499, Starter $899, Business $1,499 ou Custom $1,999 CAD) et partagez vos besoins, contenu et visuels.",
   },
   {
     step: "02",
-    day: "JOURS 2–3",
-    title: "Sprint Design & Développement",
-    description: "Création de la typographie sur mesure, de l'interface responsive, des animations fluides et du code ultra-rapide.",
+    label: "ÉTAPE 2",
+    title: "Design & Création",
+    description: "Nous créons le site web sur mesure avec une finition haut de gamme et recueillons vos retours.",
   },
   {
     step: "03",
-    day: "JOURS 4–5",
-    title: "Optimisation & Mise en Ligne",
-    description: "Référencement SEO technique, vérification de la vitesse, liaison de votre nom de domaine et lancement officiel.",
+    label: "ÉTAPE 3",
+    title: "Lancement",
+    description: "Approbation finale, liaison du nom de domaine, optimisation de vitesse sous 1s, publication officielle et remise des accès.",
   },
 ];
 
@@ -245,6 +245,15 @@ const FastDeliveryTrack = ({
       <div className="mx-auto w-[var(--container)] px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <NudgeHeader note={defaultNote} title={defaultTitle} description={defaultDesc} />
+
+        {/* Delivery Timeframe Guarantee Banner */}
+        <div className="mt-4 text-center">
+          <p className="font-[family-name:var(--font-label)] text-xs text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+            {lang === "fr"
+              ? "⚡ Délai standard de livraison : 2 à 5 jours ouvrables pour les projets éligibles, débutant une fois l'ensemble du contenu, des éléments visuels, des informations et du paiement reçus. Les projets complexes peuvent nécessiter un délai supplémentaire."
+              : "⚡ Standard delivery timeframe: 2–5 business days for eligible website projects, beginning once all required content, assets, information, and payment have been received. Complex projects may require additional time."}
+          </p>
+        </div>
 
         {/* Top Guarantee Value Highlights */}
         <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
@@ -466,7 +475,7 @@ const FastDeliveryTrack = ({
                   <div className="flex items-center justify-between mb-4">
                     <span className="font-[family-name:var(--font-heading)] text-2xl font-bold text-accent">{s.step}</span>
                     <span className="px-2.5 py-0.5 rounded-full bg-secondary/50 font-[family-name:var(--font-label)] text-xs font-bold uppercase text-foreground">
-                      {s.day}
+                      {s.label}
                     </span>
                   </div>
                   <h4 className="font-[family-name:var(--font-heading)] font-bold text-base text-foreground mb-2">
